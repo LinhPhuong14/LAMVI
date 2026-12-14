@@ -5,4 +5,4 @@ Hình dán (sticker) trên thẻ QR của trang `/bvda`, cắt nền từ tranh 
 | File | Cắt từ | Ghi chú |
 |---|---|---|
 | `sticker-trau.webp` | `folk/muc-dong-tha-dieu-330.webp` (Mục đồng thả diều) | Bỏ chữ Hán, tách nền giấy, làm mịn viền |
-| `sticker-den.webp` | `folk/chuot-ruoc-den-960.webp` (Chuột rước đèn) | Cặp đèn lồng có tua, tách nền giấy |
+| `sticker-ga.webp` | `folk/vinh-hoa-330.webp` (Vinh hoa) | Bé ôm gà trống; bỏ chữ Hán, tách nền giấy, làm mịn viền |

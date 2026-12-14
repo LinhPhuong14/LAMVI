@@ -358,7 +358,7 @@ export default function BvdaPage() {
       {step === 'qr' && (
         <Paper className="bvda-qr-card">
           <img className="bvda-sticker bvda-sticker-tl" src="/images/bvda/sticker-trau.webp" alt="" width="321" height="450" decoding="async" aria-hidden="true" />
-          <img className="bvda-sticker bvda-sticker-br" src="/images/bvda/sticker-den.webp" alt="" width="361" height="410" decoding="async" aria-hidden="true" />
+          <img className="bvda-sticker bvda-sticker-br" src="/images/bvda/sticker-ga.webp" alt="" width="322" height="450" decoding="async" aria-hidden="true" />
           <p className="bvda-eyebrow">Quét để mở thư</p>
           <h1 className="bvda-title">Thư chào Hội đồng</h1>
           <Lotus />
