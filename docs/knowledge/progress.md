@@ -360,3 +360,7 @@ PO cho phép xử lý conflict và merge `feat/phong-thu` vào master. Giữ tit
 ### Minh hoạ theo dịp — D-143 (2026-11-15)
 
 Đã ghép bộ 7 tranh gốc AI chất giấy dó/gouache vào thiệp bất ngờ web 2D. Bánh kem hoa mơ với nến CSS thổi tắt được; các dịp còn lại có hình riêng, giữ nội dung cá nhân. WebP 480/960, ảnh 15–21 KB ở bản nhỏ, chỉ tải khi mở thiệp, có alt và khung cố định. Nguồn/prompt: `public/images/occasions/`. QA: 21 lượt reduced motion trên desktop/360/320 + sinh nhật motion mặc định 390 px; T-11 12/12, bộ phong thư cũ 91/91. Lint + client/SSR build đạt. Full regression: 4.330 đạt, 2 skipped; 1 ca đổi ngôn ngữ lỗi do assertion đọc DOM trong lúc chuyển trang. Đã sửa test chờ đúng nội dung (không đổi routing sản phẩm), review độc lập xác nhận giữ nguyên kỳ vọng; rerun toàn tệp Routing.extra đạt 26/26, không còn ca lỗi chưa xử lý.
+
+### Trang /bvda — D-165 (2026-12-14)
+
+QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông Hồ tự chiếu liền (một thẻ `<video>`, đổi `src` khi `ended`). Visual theo phong thư web (nền đêm ấm, giấy ivory, Dancing Script/Patrick Hand). File: `src/bvda/` (đặt ngoài `src/pages` vì quy tắc G-08 cấm chữ Việt trong JSX), route `/bvda` ở `src/routes.jsx`. Test: `src/bvda/BvdaPage.test.jsx`. Còn lại: lời thư chính thức.
