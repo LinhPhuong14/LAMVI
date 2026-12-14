@@ -112,8 +112,8 @@ function QrCode({ url, onOpen }) {
   )
 }
 
-// Tốc độ đọc của Hội đồng: ~180 từ/phút → 330 ms mỗi từ. Chữ hiện dần theo từng từ, đọc xong nghỉ một nhịp rồi tự chiếu video.
-const WORD_MS = 330
+// Tốc độ viết: 275 ms mỗi từ (~218 từ/phút, nhanh hơn bản đầu 330 ms thêm 1,2 lần). Chữ được "viết" ra từng từ như nét bút, viết xong nghỉ một nhịp rồi tự chiếu video.
+const WORD_MS = 275
 const PAUSE_MS = 2500
 const words = (t) => t.split(' ')
 
@@ -145,7 +145,7 @@ function Letter({ onNext }) {
 
   let at = 0
   return (
-    <Paper className="bvda-letter" aria-labelledby="bvda-greet">
+    <Paper className="bvda-letter" aria-labelledby="bvda-greet" style={{ '--bvda-word': `${WORD_MS}ms` }}>
       <span className="bvda-seal" aria-hidden="true" />
       <p className="bvda-eyebrow">Thư chào Hội đồng</p>
       <Lotus />
@@ -155,7 +155,7 @@ function Letter({ onNext }) {
             const n = at++
             return (
               <span key={k}>
-                <span className={`bvda-w${n < shown ? ' is-on' : ''}`}>{w}</span>{' '}
+                <span className={`bvda-w${n < shown ? ' is-on' : ''}${n === shown - 1 ? ' is-pen' : ''}`}>{w}</span>{' '}
               </span>
             )
           })}

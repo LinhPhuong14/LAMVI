@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// /bvda: QR → đèn trời bay → thư chạy chữ theo tốc độ đọc → tự chiếu video giấy dó rồi Đông Hồ
+// /bvda: QR → đèn trời bay → thư chạy chữ theo tốc độ viết → tự chiếu video giấy dó rồi Đông Hồ
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { mockApi, renderAt } from '../test/renderApp.jsx'
@@ -34,17 +34,17 @@ describe('/bvda', () => {
     expect(screen.queryByText('Đèn đang thắp…')).toBeNull()
   })
 
-  it('chữ chạy từng từ theo tốc độ đọc, đọc xong tự chiếu giấy dó rồi Đông Hồ', async () => {
+  it('chữ chạy từng từ theo tốc độ viết, đọc xong tự chiếu giấy dó rồi Đông Hồ', async () => {
     renderAt('/bvda?xem=1')
     expect(await screen.findByText('Đèn đang thắp…')).toBeTruthy()
     await wait(3700)
     expect(document.querySelector('h1').textContent).toContain('Kính gửi Hội đồng')
     expect(on()).toBe(0)
-    await wait(330 * 5 + 10)
+    await wait(275 * 5 + 10)
     expect(on()).toBeGreaterThanOrEqual(4)
     expect(on()).toBeLessThan(all())
     expect(video()).toBeNull()
-    await wait(330 * all() + 50)
+    await wait(275 * all() + 50)
     expect(on()).toBe(all())
     expect(video()).toBeNull()
     await wait(2600)
