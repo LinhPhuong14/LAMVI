@@ -6,6 +6,8 @@ const film = (slug) => ({
   src: `/videos/${slug}-720.mp4`,
   // Bản 360p cho điện thoại và mạng chậm (lib/filmSrc.js, T-103)
   srcLite: `/videos/${slug}-360.mp4`,
+  // Bản 1080p (phóng từ 720p, làm nét; ~37–50 MB) chỉ trang /bvda dùng khi mạng tốt (lib/filmSrc.js, D-167)
+  srcHd: `/videos/${slug}-1080.mp4`,
   poster: `/videos/${slug}-poster.webp`,
 })
 
