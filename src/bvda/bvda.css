@@ -261,16 +261,22 @@
   border-radius: 50%;
   background: radial-gradient(circle, #ffe2ad, rgb(255 190 110 / 0%) 70%);
   opacity: 0;
-  animation: bvda-mote 12s linear infinite;
+  will-change: transform, opacity, translate;
+  animation: bvda-mote 12s cubic-bezier(0.3, 0.1, 0.6, 0.9) infinite, bvda-sway 5.5s ease-in-out infinite alternate;
 }
 @keyframes bvda-float {
   0%, 100% { transform: translateY(-50%); }
   50% { transform: translateY(calc(-50% - 14px)); }
 }
 @keyframes bvda-mote {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 0.85; }
-  100% { transform: translateY(-100svh); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  14% { opacity: 0.85; }
+  70% { opacity: 0.7; }
+  100% { transform: translate3d(0, -104svh, 0) scale(1.15); opacity: 0; }
+}
+@keyframes bvda-sway {
+  from { translate: -16px 0; }
+  to { translate: 16px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bvda-lamp, .bvda-motes i, .bvda-letter > * { animation: none; }
@@ -318,43 +324,7 @@
   .bvda-frame video { max-height: calc(100svh - 110px); }
 }
 
-/* Đèn bay lên khi mở thư */
-.bvda-risers { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
-.bvda-risers i {
-  position: absolute;
-  bottom: 0;
-  opacity: 0;
-  border-radius: 46% 46% 40% 40% / 38% 38% 30% 30%;
-  background: radial-gradient(ellipse at 50% 70%, #fff3c4 0%, #ffc66b 38%, #e8902f 72%, #b25a17 100%);
-  box-shadow: 0 0 22px 8px rgb(255 176 80 / 55%), 0 0 70px 24px rgb(255 150 50 / 30%);
-  animation: bvda-ascend 3.4s cubic-bezier(0.3, 0.1, 0.3, 1) both;
-}
-.bvda-risers i::after {
-  content: '';
-  position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: -5%;
-  height: 8%;
-  border-radius: 2px;
-  background: #7a3d10;
-}
 .bvda-lamp { z-index: 0; }
-.bvda-letter { animation: bvda-unfold 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: 50% 100%; }
-@keyframes bvda-ascend {
-  0% { transform: translate(0, 40%) rotate(-3deg); opacity: 0; }
-  12% { opacity: 1; }
-  35% { transform: translate(14px, -30svh) rotate(2deg); }
-  65% { transform: translate(-12px, -70svh) rotate(-2deg); opacity: 0.9; }
-  100% { transform: translate(8px, -115svh) rotate(2deg); opacity: 0; }
-}
-@keyframes bvda-unfold {
-  from { opacity: 0; transform: translateY(40px) scale(0.94); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bvda-risers { display: none; }
-  .bvda-letter { animation: none; }
-}
 
 /* Điện thoại: góc thiệp nhỏ lại và chừa lề để không chạm chữ */
 @media (max-width: 600px) {
@@ -365,24 +335,14 @@
   .bvda-corner.is-tr, .bvda-corner.is-br { right: 10px; }
   .bvda-card { padding: calc(clamp(18px, 3.6svh, 40px) + 6px) 26px; }
 }
-.bvda-release-hint { position: fixed; left: 0; right: 0; bottom: 8svh; margin: 0; text-align: center; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.5rem; color: #ead6b7; animation: bvda-rise 0.8s ease both; }
 
 /* ===== Thư hiện ra ===== */
 /* Tờ giấy mở ra từ giữa (clip-path), quét một vệt sáng, góc thiệp vẽ dần, ấn đỏ nâu đóng xuống */
-.bvda-letter { animation: bvda-paper 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.bvda-letter::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 236 190 / 70%) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: bvda-shine 1.6s 0.9s ease-out forwards;
-}
-.bvda-letter .bvda-corner { stroke-dasharray: 140; stroke-dashoffset: 140; animation: bvda-draw 1.2s 0.6s ease-out forwards; }
+.bvda-letter .bvda-corner { stroke-dasharray: 160; stroke-dashoffset: 160; }
+.bvda-letter.is-shown .bvda-corner { animation: bvda-draw 1.4s 0.3s ease-out forwards; }
 .bvda-letter > * { animation: none; }
-.bvda-letter > .bvda-btn { animation: bvda-rise 0.7s 1.2s ease both; }
+.bvda-letter.is-pending > .bvda-btn { opacity: 0; }
+.bvda-letter.is-shown > .bvda-btn { animation: bvda-rise 0.8s 1s ease both; }
 .bvda-seal {
   position: absolute;
   top: -14px;
@@ -393,8 +353,9 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #c89a63, #8b5e3c 60%, #5f3e22);
   box-shadow: 0 3px 8px rgb(0 0 0 / 40%);
-  animation: bvda-stamp 0.7s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  opacity: 0;
 }
+.bvda-letter.is-shown .bvda-seal { animation: bvda-stamp 0.8s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 /* Hiệu ứng viết: mỗi từ được "viết" từ trái sang phải (clip-path quét), đầu bút caramel chạy theo nét */
 .bvda-w {
   position: relative;
@@ -420,18 +381,11 @@
   from { left: 0; opacity: 1; }
   to { left: 100%; opacity: 0; }
 }
-@keyframes bvda-paper {
-  from { opacity: 0; clip-path: inset(48% 0 48% 0 round 6px); transform: scale(0.96); }
-  60% { opacity: 1; }
-  to { clip-path: inset(0 round 6px); transform: none; }
-}
-@keyframes bvda-shine { to { transform: translateX(120%); } }
 @keyframes bvda-draw { to { stroke-dashoffset: 0; } }
 @keyframes bvda-stamp { from { opacity: 0; transform: scale(2.4) translateY(-20px); } }
 @media (prefers-reduced-motion: reduce) {
-  .bvda-letter, .bvda-letter::after, .bvda-letter .bvda-corner, .bvda-seal, .bvda-letter > .bvda-btn { animation: none; }
+  .bvda-letter .bvda-corner, .bvda-seal, .bvda-letter > .bvda-btn { animation: none; }
   .bvda-letter .bvda-corner { stroke-dashoffset: 0; }
-  .bvda-letter::after { display: none; }
   .bvda-w { clip-path: none; transition: none; }
   .bvda-w.is-pen::after { display: none; }
 }
@@ -491,31 +445,141 @@
   .bvda-seal { display: none; }
 }
 
-/* ===== Mây vân nền (hoạ tiết Việt) ===== */
-.bvda-van-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; color: #c89a63; }
-.bvda-van { position: absolute; height: auto; stroke: #c89a63; stroke-width: 1.6; stroke-linecap: round; opacity: 0.2; animation: bvda-drift 60s ease-in-out infinite alternate; }
-.bvda-van.v1 { width: min(46vw, 360px); top: 7%; left: -6%; }
-.bvda-van.v2 { width: min(40vw, 320px); top: 20%; right: -8%; opacity: 0.16; animation-duration: 75s; }
-.bvda-van.v3 { width: min(52vw, 420px); top: 52%; left: -10%; opacity: 0.14; animation-duration: 90s; }
-.bvda-van.v4 { width: min(44vw, 340px); top: 66%; right: -6%; opacity: 0.18; animation-duration: 68s; }
-.bvda-van.v5 { width: min(30vw, 240px); top: 36%; left: 30%; opacity: 0.08; animation-duration: 110s; }
-.bvda-van.v6 { width: min(34vw, 260px); bottom: 12%; left: 22%; opacity: 0.1; animation-duration: 95s; }
-.bvda-van-band { position: absolute; left: 0; right: 0; bottom: 6px; color: #c89a63; opacity: 0.2; }
-@keyframes bvda-drift {
-  from { translate: -18px 0; }
-  to { translate: 26px -8px; }
-}
-@media (prefers-reduced-motion: reduce) { .bvda-van { animation: none; } }
-@media (max-height: 520px) { .bvda-van.v5, .bvda-van.v6, .bvda-van-band { display: none; } }
 
-/* Logotype LAMVI: tô caramel ánh kim như chữ khắc trên đèn (mask từ logotype.svg), không dùng filter làm đặc thành mảng kem */
-.bvda-brand img { display: none; }
-.bvda-logo {
-  display: block;
-  width: clamp(84px, 13svh, 120px);
-  aspect-ratio: 180.75 / 49.5;
-  background: linear-gradient(180deg, #e9cf9f 0%, #c89a63 55%, #9c6e40 100%);
-  -webkit-mask: url('/images/brand/logotype.svg') center / contain no-repeat;
-  mask: url('/images/brand/logotype.svg') center / contain no-repeat;
-  filter: drop-shadow(0 0 8px rgb(255 190 110 / 30%));
+/* ===== Hoạ tiết tinh xảo (v2): nét vàng mảnh nhiều lớp, núi mờ xa gần, thớ giấy dó ===== */
+/* Góc thiệp: nét kép + xoáy + hạt ngọc */
+.bvda-corner { width: 40px; height: 40px; stroke-width: 1.3; }
+.bvda-corner .thin { stroke-width: 0.7; opacity: 0.8; }
+.bvda-corner .gem { fill: #c89a63; stroke: none; }
+@media (max-width: 600px) { .bvda-corner { width: 28px; height: 28px; } }
+/* Thớ giấy dó: nhiễu mịn trộn nhân lên nền ivory */
+.bvda-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.4 0 0 0 0 0.24 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+@media (max-height: 520px) {  }
+
+/* ===== Lá thư hiện dần từ opacity 0 (không còn vệt sáng/clip) ===== */
+.bvda-letter { animation: none; opacity: 1; transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.bvda-letter.is-pending { opacity: 0; visibility: hidden; }
+.bvda-letter.is-shown { visibility: visible; }
+.bvda-arc-slot { width: min(100%, 240px); height: clamp(34px, 6svh, 54px); margin: 10px auto 4px; }
+
+/* ===== Chuỗi đèn khi quét QR ===== */
+.bvda-stage { position: fixed; inset: 0; z-index: 4; pointer-events: none; --h: 200px; --cy: 46%; --fx: 0px; --fy: -30svh; --fs: 0.25; }
+.bvda-stage-lamps { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; transform-origin: 0 0; animation: bvda-shrink 1.5s 6s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.bvda-sl {
+  position: absolute;
+  height: var(--h);
+  width: auto;
+  left: calc(var(--h) * -0.21);
+  top: calc(var(--h) * -0.5);
+  z-index: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 55%));
+  animation: bvda-sl-move 3.3s var(--d) cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.bvda-sl.is-lead {
+  z-index: 2;
+  animation: bvda-sl-light 2.4s 0.1s ease-in-out both;
+}
+/* Tứ Linh: hiện trong bóng tối (tắt), rồi tự bật sáng */
+@keyframes bvda-sl-light {
+  0% { opacity: 0; filter: brightness(0.22) saturate(0.6) drop-shadow(0 0 0 rgb(255 190 110 / 0%)); }
+  26% { opacity: 1; filter: brightness(0.22) saturate(0.6) drop-shadow(0 0 0 rgb(255 190 110 / 0%)); }
+  44% { filter: brightness(0.5) saturate(0.8) drop-shadow(0 0 10px rgb(255 190 110 / 25%)); }
+  100% { opacity: 1; filter: brightness(1) saturate(1) drop-shadow(0 0 calc(var(--h) * 0.18) rgb(255 190 110 / 70%)); }
+}
+/* Bốn bộ đèn ló ra từ sau Tứ Linh → dàn sang hai bên → lên cung parabol */
+@keyframes bvda-sl-move {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.9); }
+  8% { opacity: 1; }
+  52% { opacity: 1; transform: translate3d(calc(var(--h) * var(--kx)), 0, 0) scale(1); }
+  62% { transform: translate3d(calc(var(--h) * var(--kx)), 0, 0) scale(1); }
+  100% { opacity: 1; transform: translate3d(calc(var(--h) * var(--kx)), calc(var(--h) * var(--ky)), 0) scale(1); }
+}
+/* Cả cụm thu nhỏ, bay vào ô đầu lá thư */
+@keyframes bvda-shrink {
+  to { transform: translate3d(var(--fx), var(--fy), 0) scale(var(--fs)); }
+}
+.bvda-stage-lamps .bvda-sl:not(.is-lead) { animation-fill-mode: both; }
+/* Sau khi thu nhỏ: các đèn giữ vị trí cung và sáng hết */
+.bvda-stage-lamps { animation-fill-mode: both; }
+.bvda-sl:not(.is-lead) { filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 60%)); }
+
+/* Đốm sáng bay quanh Tứ Linh: nổi lên mượt (ease dài) và lắc ngang chậm */
+.bvda-sparks { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; }
+.bvda-sparks i {
+  position: absolute;
+  left: calc(var(--h) * var(--x));
+  top: calc(var(--h) * var(--y));
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #fff1c8 0%, #ffcf86 40%, rgb(255 190 110 / 0%) 72%);
+  box-shadow: 0 0 8px 2px rgb(255 190 110 / 45%);
+  will-change: transform, opacity;
+  animation: bvda-spark cubic-bezier(0.22, 0.6, 0.35, 1) both;
+}
+.bvda-sparks i b { position: absolute; inset: 0; animation: bvda-spark-sway ease-in-out infinite alternate; }
+@keyframes bvda-spark {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+  18% { opacity: 1; }
+  75% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate3d(0, calc(var(--h) * var(--rise) * -1), 0) scale(1.1); }
+}
+@keyframes bvda-spark-sway {
+  from { transform: translate3d(calc(var(--h) * var(--sway) * -1), 0, 0); }
+  to { transform: translate3d(calc(var(--h) * var(--sway)), 0, 0); }
+}
+/* Giảm chuyển động: bỏ chuỗi, đèn nằm sẵn trong ô đầu thư */
+.bvda-stage.is-still .bvda-sparks { display: none; }
+.bvda-stage.is-still .bvda-stage-lamps { animation: none; transform: translate3d(var(--fx), var(--fy), 0) scale(var(--fs)); }
+.bvda-stage.is-still .bvda-sl { animation: none; opacity: 1; transform: translate3d(calc(var(--h) * var(--kx)), calc(var(--h) * var(--ky)), 0); }
+@media (prefers-reduced-motion: reduce) {
+  .bvda-letter { transition: none; }
+}
+
+
+
+.bvda-van-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+/* ===== Mây vân bằng ảnh thật tách nền ===== */
+.bvda-van-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+@media (max-height: 520px) {  }
+@media (prefers-reduced-motion: reduce) {  }
+/* Đốm sáng to hơn một chút */
+.bvda-motes i { box-shadow: 0 0 10px 3px rgb(255 190 110 / 40%); }
+.bvda-sparks i { box-shadow: 0 0 14px 4px rgb(255 190 110 / 55%); }
+
+/* ===== Tối giản: hai vệt khói cuộn thật, nét kép mảnh, không dòng kẻ ===== */
+.bvda-cloud { display: none; }
+.bvda-card { background-image: radial-gradient(120% 80% at 50% 0%, #fffaf0, transparent 70%); }
+.bvda-card .bvda-eyebrow::before, .bvda-card .bvda-eyebrow::after { content: none; }
+.bvda-films > .bvda-eyebrow::before, .bvda-films > .bvda-eyebrow::after { content: none; }
+.bvda-corner { width: 30px; height: 30px; stroke-width: 1.1; }
+.bvda-corner .thin { stroke-width: 0.6; opacity: 0.7; }
+.bvda-fc { opacity: 0.8; }
+
+
+/* Sóng núi chân trang */
+.bvda-hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(90px, 20svh, 190px); }
+.bvda-hills .ridge { stroke: #e9cf9f; stroke-width: 1.2; opacity: 0.35; vector-effect: non-scaling-stroke; }
+.bvda-hills .far { opacity: 0.9; }
+@media (max-height: 520px) { .bvda-hills { height: 70px; } }
+
+/* Mặt trống đồng mờ ở đỉnh trang, xoay rất chậm */
+.bvda-drum { position: absolute; left: 50%; top: -22%; width: min(74vw, 580px); height: auto; translate: -50% 0; opacity: 0.26; stroke: #c89a63; stroke-width: 1.3; fill: none; animation: bvda-spin 240s linear infinite; }
+.bvda-drum .thin { stroke-width: 0.7; opacity: 0.8; }
+.bvda-drum .dot { fill: #c89a63; stroke: none; }
+@keyframes bvda-spin { to { rotate: 360deg; } }
+@media (max-width: 700px) { .bvda-drum { width: 96vw; top: -8%; } }
+@media (max-height: 520px) { .bvda-drum { width: 60vh; top: -30%; } }
+@media (prefers-reduced-motion: reduce) { .bvda-drum { animation: none; } }
+.bvda-drum .bird { fill: #c89a63; stroke: none; }
