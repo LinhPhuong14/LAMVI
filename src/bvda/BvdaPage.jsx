@@ -60,6 +60,40 @@ const Risers = () => (
   </div>
 )
 
+// Mây vân (mây cuộn) kiểu hoạ tiết Việt: đầu xoắn ốc, thân lượn sóng, nét đôi — vẽ tay bằng SVG, không dùng chữ Hán hay mái cung điện
+const Van = ({ className, flip }) => (
+  <svg className={`bvda-van ${className}`} style={flip ? { transform: 'scaleX(-1)' } : undefined} viewBox="0 0 240 90" aria-hidden="true">
+    <g fill="none">
+      <path d="M52 58c-14 0-24-9-24-21s9-21 21-21 19 8 19 18-7 15-15 15-12-6-12-12 5-9 9-9" />
+      <path d="M58 64c24 0 34-12 58-12s30 12 52 12 28-9 42-9" />
+      <path d="M66 74c20 0 30-9 50-9s26 9 44 9 24-6 36-6" />
+      <path d="M186 55c-9-1-14-7-14-14s6-13 13-13 12 5 12 11-4 9-9 9-7-3-7-6 2-5 5-5" />
+    </g>
+  </svg>
+)
+const VAN = [
+  { cls: 'v1', flip: false },
+  { cls: 'v2', flip: true },
+  { cls: 'v3', flip: false },
+  { cls: 'v4', flip: true },
+  { cls: 'v5', flip: false },
+  { cls: 'v6', flip: true },
+]
+// Dải mây xoắn lặp ở chân trang
+const VanBand = () => (
+  <svg className="bvda-van-band" width="100%" height="34" aria-hidden="true">
+    <defs>
+      <pattern id="bvda-van-tile" width="96" height="34" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+          <path d="M6 26c10 0 14-6 22-6s10 6 18 6 12-5 20-5 10 5 18 5" />
+          <path d="M30 20c-6 0-9-4-9-8s4-8 9-8 8 3 8 7-3 6-6 6-5-2-5-4 2-3 3-3" />
+          <path d="M78 21c-5 0-8-3-8-7s3-7 8-7 7 3 7 6-3 5-5 5-4-2-4-3" />
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="34" fill="url(#bvda-van-tile)" />
+  </svg>
+)
 // Hoạ tiết góc thiệp, nét mảnh caramel
 const Corner = ({ pos }) => (
   <svg className={`bvda-corner is-${pos}`} viewBox="0 0 40 40" aria-hidden="true">
@@ -272,13 +306,19 @@ export default function BvdaPage() {
   return (
     <main className="bvda" data-step={step}>
       <div className="bvda-glow" aria-hidden="true" />
+      <div className="bvda-van-layer" aria-hidden="true">
+        {VAN.map((v) => (
+          <Van key={v.cls} className={v.cls} flip={v.flip} />
+        ))}
+        <VanBand />
+      </div>
       <div className="bvda-motes" aria-hidden="true">
         {MOTES.map((m) => (
           <i key={m.left} style={{ left: m.left, width: m.size, height: m.size, animationDuration: m.dur, animationDelay: m.delay }} />
         ))}
       </div>
       <header className="bvda-brand">
-        <img src="/images/brand/logotype.svg" alt="LAMVI" width="120" height="33" />
+        <span className="bvda-logo" role="img" aria-label="LAMVI" />
       </header>
       {step === 'release' && <Risers />}
       {step === 'release' && <p className="bvda-release-hint">Đèn đang thắp…</p>}
