@@ -581,6 +581,6 @@
 @keyframes bvda-stick { from { opacity: 0; scale: 1.35; translate: 0 -10px; } to { opacity: 1; scale: 1; translate: 0 0; } }
 @media (max-width: 560px) {
   .bvda-sticker-tl { left: -8px; top: calc(clamp(64px, 17vw, 120px) * -0.52); }
-  .bvda-sticker-br { right: -11px; bottom: calc(clamp(60px, 16vw, 112px) * -0.46); }
+  .bvda-sticker-br { right: -8px; bottom: calc(clamp(60px, 16vw, 112px) * -0.46); }
 }
 @media (prefers-reduced-motion: reduce) { .bvda-sticker { animation: none; } }

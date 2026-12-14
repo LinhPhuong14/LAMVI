@@ -367,4 +367,4 @@ QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông H�
 
 ### /bvda — hình dán Đông Hồ (D-166, 2026-12-14)
 
-Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-trái, `sticker-den.webp` dưới-phải), CSS `.bvda-sticker*` trong `src/bvda/bvda.css`, có hiệu ứng dán vào và tôn trọng `prefers-reduced-motion`. Gỡ mặt trống đồng SVG. Đã đo 390×844, 360×640, 1280×800: sticker nằm trong màn hình, trang không cuộn.
+Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-trái, `sticker-ga.webp` (bé ôm gà trống) dưới-phải), CSS `.bvda-sticker*` trong `src/bvda/bvda.css`, có hiệu ứng dán vào và tôn trọng `prefers-reduced-motion`. Gỡ mặt trống đồng SVG. Đã đo 390×844, 360×640, 1280×800: sticker nằm trong màn hình, trang không cuộn.
