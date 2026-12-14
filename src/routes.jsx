@@ -17,6 +17,7 @@ import CollectionPage from './pages/CollectionPage'
 import ShopPage from './pages/ShopPage'
 import LetterRoomRoute from './letter-room/LetterRoomRoute'
 import LetterWebRoute from './letter-web/LetterWebRoute.jsx'
+const BvdaPage = lazy(() => import('./bvda/BvdaPage'))
 const WelcomePage = lazy(() => import('./pages/WelcomePage'))
 const CartPage = lazy(() => import('./pages/CartPage'))
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
@@ -82,6 +83,8 @@ export default function AppRoutes() {
       {/* D-141: bản chính là phong thư web 2D (D-140) — demo bảy lời chúc mẫu; /phong-thu/web giữ cho link cũ */}
       <Route path="/phong-thu" element={<LetterWebRoute />} />
       <Route path="/phong-thu/web" element={<LetterWebRoute />} />
+      {/* /bvda: QR → thư chào Hội đồng → hai video làng nghề chiếu liền nhau, không tiền tố ngôn ngữ */}
+      <Route path="/bvda" element={<LocaleProvider lang="vi"><RouteLoader><BvdaPage /></RouteLoader></LocaleProvider>} />
       {/* D-136: Phòng thư 3D (letter-room) — bản phụ */}
       <Route path="/phong-thu/3d" element={<LetterRoomRoute />} />
       {/* D-51: dashboard IT */}

@@ -1005,3 +1005,5 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 **Cập nhật 2026-11-16 (D-163)**: ô chọn lời kết Thương mến/Trân trọng (`content.closing`, không cần migration).
 
 - 2026-11-20 (claude-master, `feat/letter-toggle-lines`): D-164 — admin bật/tắt dòng "Gửi …" đầu thư và khối lời kết + ký tên; tắt dòng mở đầu thì thân thư viết ngay; test `src/letters/toggle-lines.test.jsx` + kiểm thử độc lập (T-11).
+
+- 2026-12-14 (claude, `feat/bvda`): D-165 — trang `/bvda` (QR → thư chào Hội đồng → hai video liền). Test mới xanh; 3 test cũ (multi-lamps, toggle-lines, web.independent) đã đỏ sẵn trên nhánh gốc, không do thay đổi này. Chưa chạy subagent kiểm thử độc lập (T-11).
