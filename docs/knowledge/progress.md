@@ -368,3 +368,8 @@ QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông H�
 ### /bvda — hình dán Đông Hồ (D-166, 2026-12-14)
 
 Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-trái, `sticker-ga.webp` (bé ôm gà trống) dưới-phải), CSS `.bvda-sticker*` trong `src/bvda/bvda.css`, có hiệu ứng dán vào và tôn trọng `prefers-reduced-motion`. Gỡ mặt trống đồng SVG. Đã đo 390×844, 360×640, 1280×800: sticker nằm trong màn hình, trang không cuộn.
+
+### /bvda — video 1080p khi mạng tốt (D-167, 2026-12-14)
+
+`public/videos/{tranh-dong-ho,lang-giay-do}-1080.mp4` (x264 CRF 25, tối đa 4 Mbps, 37 và 50 MB, dưới giới hạn 100 MB/tệp tĩnh của Vercel) phóng từ bản 720p bằng ffmpeg (`hqdn3d,deband,scale lanczos,cas,unsharp`). `CRAFT_FILMS.*.srcHd`; `pickFilmSrcHd`/`wantsHdFilm` trong `src/lib/filmSrc.js`; chỉ `src/bvda/BvdaPage.jsx` dùng. Test: `src/lib/filmSrc.test.jsx`.
+

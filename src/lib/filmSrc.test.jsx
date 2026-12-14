@@ -5,7 +5,7 @@ import { statSync, readFileSync } from 'node:fs'
 import { render } from '@testing-library/react'
 import { CRAFT_FILMS } from '../data/craftFilms.js'
 import { CraftVideo } from '../components/CraftFilms.jsx'
-import { pickFilmSrc, wantsLiteFilm } from './filmSrc.js'
+import { pickFilmSrc, pickFilmSrcHd, wantsHdFilm, wantsLiteFilm } from './filmSrc.js'
 
 const media = (matches) => vi.stubGlobal('matchMedia', () => ({ matches, addEventListener() {}, removeEventListener() {} }))
 const connection = (c) => Object.defineProperty(navigator, 'connection', { value: c, configurable: true })
@@ -73,5 +73,45 @@ describe('CraftVideo', () => {
     const { container } = render(<CraftVideo film={CRAFT_FILMS.paper} title="t" />)
     expect(container.querySelector('source').getAttribute('src')).toBe(CRAFT_FILMS.paper.src)
     expect(load).not.toHaveBeenCalled()
+  })
+})
+
+describe('pickFilmSrcHd (D-167)', () => {
+  const film = CRAFT_FILMS.paper
+
+  it('không có Network Information API (Safari) hoặc mạng 4g nhanh: bản 1080p, kể cả màn hẹp', () => {
+    media(true)
+    expect(wantsHdFilm()).toBe(true)
+    expect(pickFilmSrcHd(film)).toBe(film.srcHd)
+    connection({ effectiveType: '4g', downlink: 12, saveData: false })
+    expect(pickFilmSrcHd(film)).toBe(film.srcHd)
+  })
+
+  it.each([
+    ['tiết kiệm dữ liệu', { saveData: true, effectiveType: '4g', downlink: 20 }],
+    ['mạng 3g', { effectiveType: '3g', downlink: 1.5 }],
+    ['băng thông dưới 5 Mbps', { effectiveType: '4g', downlink: 2.4 }],
+  ])('%s: hạ về bản thường (360p ở màn hẹp)', (_t, c) => {
+    media(true)
+    connection(c)
+    expect(wantsHdFilm()).toBe(false)
+    expect(pickFilmSrcHd(film)).toBe(film.srcLite)
+  })
+
+  it('băng thông thấp nhưng màn rộng: bản 720p', () => {
+    media(false)
+    connection({ effectiveType: '4g', downlink: 2.4 })
+    expect(pickFilmSrcHd(film)).toBe(film.src)
+  })
+
+  it('phim không có srcHd (journey) giữ bản thường', () => {
+    media(false)
+    expect(pickFilmSrcHd(CRAFT_FILMS.journey)).toBe(CRAFT_FILMS.journey.src)
+  })
+
+  it.each(['paper', 'dongho'])('%s: tệp 1080p tồn tại, là mp4 và dưới 60 MB (giới hạn tệp tĩnh Vercel 100 MB)', (k) => {
+    const f = CRAFT_FILMS[k]
+    expect(statSync(`public${f.srcHd}`).size).toBeLessThan(60 * 1024 * 1024)
+    expect(readFileSync(`public${f.srcHd}`).subarray(4, 8).toString()).toBe('ftyp')
   })
 })

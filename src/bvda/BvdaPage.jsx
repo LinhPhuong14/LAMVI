@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CRAFT_FILMS } from '../data/craftFilms.js'
-import { pickFilmSrc } from '../lib/filmSrc.js'
+import { pickFilmSrcHd } from '../lib/filmSrc.js'
 import { arcLayout } from '../letter-web/themes.js'
 import '@fontsource-variable/fraunces'
 import '@fontsource/dancing-script/latin-700.css'
@@ -241,7 +241,7 @@ function Films({ onDone }) {
   const [muted, setMuted] = useState(false)
   const item = BVDA_FILMS[index]
   // Chỉ dựng sau khi bấm "Xem video" (client) nên chọn bản nhẹ/đầy đủ ở đây không lệch hydrate
-  const src = pickFilmSrc(item.film)
+  const src = pickFilmSrcHd(item.film)
 
   // Quay ngang: thử toàn màn hình + khoá hướng ngang (Android); nơi không hỗ trợ (iPhone) thì CSS xoay khung video 90° khi máy đang dọc
   useEffect(() => {
