@@ -1009,3 +1009,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-14 (claude, `feat/bvda`): D-165 — trang `/bvda` (QR → thư chào Hội đồng → hai video liền). Test mới xanh; 3 test cũ (multi-lamps, toggle-lines, web.independent) đã đỏ sẵn trên nhánh gốc, không do thay đổi này. Chưa chạy subagent kiểm thử độc lập (T-11).
 
 - 2026-12-14 (`feat/bvda-visual`): /bvda đẹp hơn — logotype, hai đèn catalog lơ lửng, góc thiệp, giấy kẻ dòng, đốm sáng, thư hiện từng đoạn (kiểm 1280×800, 390×844).
+- 2026-12-14 (`feat/bvda-motion`): /bvda vừa một màn hình (đo 6 cỡ từ 360×640 đến 1366×640, kể cả ngang 667×375: không cuộn), năm đèn catalog bay lên khi mở thư, thư bung ra.

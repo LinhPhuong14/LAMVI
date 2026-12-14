@@ -41,6 +41,22 @@ const MOTES = Array.from({ length: 22 }, (_, i) => ({
 // Đèn catalog lơ lửng, toả sáng sau tờ giấy
 const Lamp = ({ slug, side }) => <img className={`bvda-lamp is-${side}`} src={`/images/lamps/${slug}-cutout.webp`} alt="" width="120" height="286" loading="eager" decoding="async" />
 
+// Đèn bay lên khi mở thư: năm mẫu đèn catalog thả lên lần lượt, lắc nhẹ rồi mờ dần
+const RISERS = [
+  { slug: 'tu-linh', left: '8%', h: 150, delay: 0, dur: 5 },
+  { slug: 'thu-hoach', left: '82%', h: 170, delay: 0.25, dur: 5.6 },
+  { slug: 'phuc-loc-song-toan', left: '24%', h: 120, delay: 0.7, dur: 4.6 },
+  { slug: 'tam-duong-khai-thai', left: '68%', h: 130, delay: 1, dur: 5.2 },
+  { slug: 'lon-dan', left: '46%', h: 100, delay: 1.5, dur: 6 },
+]
+const Risers = () => (
+  <div className="bvda-risers" aria-hidden="true">
+    {RISERS.map((r) => (
+      <img key={r.slug} src={`/images/lamps/${r.slug}-cutout.webp`} alt="" style={{ left: r.left, height: r.h, animationDelay: `${r.delay}s`, animationDuration: `${r.dur}s` }} />
+    ))}
+  </div>
+)
+
 // Hoạ tiết góc thiệp, nét mảnh caramel
 const Corner = ({ pos }) => (
   <svg className={`bvda-corner is-${pos}`} viewBox="0 0 40 40" aria-hidden="true">
@@ -162,6 +178,7 @@ export default function BvdaPage() {
       <header className="bvda-brand">
         <img src="/images/brand/logotype.svg" alt="LAMVI" width="120" height="33" />
       </header>
+      {step === 'letter' && <Risers />}
       {step !== 'films' && (
         <>
           <Lamp slug="tu-linh" side="l" />
