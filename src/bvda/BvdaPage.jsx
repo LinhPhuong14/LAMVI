@@ -30,6 +30,33 @@ const BVDA_FILMS = [
 
 const subscribe = () => () => {}
 
+// Đốm sáng bay lên — vị trí cố định theo chỉ số (SSR ổn định), giống phong thư web
+const MOTES = Array.from({ length: 22 }, (_, i) => ({
+  left: `${(i * 41 + 5) % 100}%`,
+  size: `${3 + ((i * 7) % 7)}px`,
+  dur: `${11 + ((i * 5) % 9)}s`,
+  delay: `${-((i * 1.7) % 14).toFixed(1)}s`,
+}))
+
+// Đèn catalog lơ lửng, toả sáng sau tờ giấy
+const Lamp = ({ slug, side }) => <img className={`bvda-lamp is-${side}`} src={`/images/lamps/${slug}-cutout.webp`} alt="" width="120" height="286" loading="eager" decoding="async" />
+
+// Hoạ tiết góc thiệp, nét mảnh caramel
+const Corner = ({ pos }) => (
+  <svg className={`bvda-corner is-${pos}`} viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M2 38V8Q2 2 8 2h30M8 38V14Q8 8 14 8h24" fill="none" />
+    <circle cx="14" cy="14" r="2" />
+  </svg>
+)
+const Paper = ({ className, children, ...rest }) => (
+  <section className={`bvda-card ${className}`} {...rest}>
+    {['tl', 'tr', 'bl', 'br'].map((c) => (
+      <Corner key={c} pos={c} />
+    ))}
+    {children}
+  </section>
+)
+
 function QrCode({ url, onOpen }) {
   const [png, setPng] = useState(null)
   useEffect(() => {
@@ -52,7 +79,7 @@ function QrCode({ url, onOpen }) {
 function Letter({ onNext }) {
   const L = BVDA_LETTER
   return (
-    <article className="bvda-card bvda-letter" aria-labelledby="bvda-greet">
+    <Paper className="bvda-letter" aria-labelledby="bvda-greet">
       <p className="bvda-eyebrow">Thư chào Hội đồng</p>
       <h1 id="bvda-greet" className="bvda-hand">
         {L.greeting}
@@ -67,7 +94,7 @@ function Letter({ onNext }) {
       <button type="button" className="bvda-btn" onClick={onNext} autoFocus>
         Xem video
       </button>
-    </article>
+    </Paper>
   )
 }
 
@@ -127,25 +154,38 @@ export default function BvdaPage() {
   return (
     <main className="bvda" data-step={step}>
       <div className="bvda-glow" aria-hidden="true" />
-      <header className="bvda-brand">LAMVI</header>
+      <div className="bvda-motes" aria-hidden="true">
+        {MOTES.map((m) => (
+          <i key={m.left} style={{ left: m.left, width: m.size, height: m.size, animationDuration: m.dur, animationDelay: m.delay }} />
+        ))}
+      </div>
+      <header className="bvda-brand">
+        <img src="/images/brand/logotype.svg" alt="LAMVI" width="120" height="33" />
+      </header>
+      {step !== 'films' && (
+        <>
+          <Lamp slug="tu-linh" side="l" />
+          <Lamp slug="thu-hoach" side="r" />
+        </>
+      )}
       {step === 'qr' && (
-        <section className="bvda-card bvda-qr-card">
+        <Paper className="bvda-qr-card">
           <p className="bvda-eyebrow">Quét để mở thư</p>
           <h1 className="bvda-title">Thư chào Hội đồng</h1>
           {origin && <QrCode url={`${origin}/bvda?xem=1`} onOpen={open} />}
           <p className="bvda-body">Dùng camera điện thoại quét mã. Hoặc bấm vào mã để mở ngay trên màn hình này.</p>
-        </section>
+        </Paper>
       )}
       {step === 'letter' && <Letter onNext={() => setStep('films')} />}
       {step === 'films' && <Films onDone={() => setStep('end')} />}
       {step === 'end' && (
-        <section className="bvda-card bvda-end">
+        <Paper className="bvda-end">
           <h1 className="bvda-hand">Xin cảm ơn Hội đồng</h1>
           <p className="bvda-body">Hai video đã chiếu xong.</p>
           <button type="button" className="bvda-btn" onClick={() => setStep('films')}>
             Xem lại video
           </button>
-        </section>
+        </Paper>
       )}
     </main>
   )

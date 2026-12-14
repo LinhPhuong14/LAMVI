@@ -24,9 +24,11 @@
 }
 .bvda-brand {
   padding: 18px 0;
-  font: 600 0.8rem/1 'Be Vietnam Pro', sans-serif;
-  letter-spacing: 0.32em;
-  opacity: 0.8;
+  opacity: 0.9;
+}
+.bvda-brand img {
+  display: block;
+  filter: brightness(0) invert(0.93) sepia(0.35);
 }
 .bvda-eyebrow {
   margin: 0 0 8px;
@@ -42,7 +44,11 @@
   border-radius: 6px;
   background: var(--b-cream);
   color: var(--b-ink);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 20%), 0 30px 60px -28px rgb(0 0 0 / 70%);
+  position: relative;
+  background-image: radial-gradient(120% 80% at 50% 0%, #fffaf0, transparent 70%), repeating-linear-gradient(0deg, transparent 0 31px, rgb(200 154 99 / 10%) 31px 32px);
+  outline: 1px solid rgb(200 154 99 / 55%);
+  outline-offset: -10px;
+  box-shadow: 0 0 80px 4px rgb(255 190 110 / 22%), 0 2px 4px rgb(0 0 0 / 20%), 0 30px 60px -28px rgb(0 0 0 / 70%);
   text-align: center;
   animation: bvda-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -183,4 +189,90 @@
   .bvda-films {
     animation: none;
   }
+}
+
+/* Góc thiệp */
+.bvda-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  stroke: #c89a63;
+  stroke-width: 1.4;
+  fill: #c89a63;
+  pointer-events: none;
+}
+.bvda-corner.is-tl { top: 14px; left: 14px; }
+.bvda-corner.is-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+.bvda-corner.is-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.bvda-corner.is-br { right: 14px; bottom: 14px; transform: scale(-1); }
+
+/* Đèn lơ lửng hai bên tờ thư (chỉ trên màn rộng) */
+.bvda-lamp {
+  position: absolute;
+  top: 50%;
+  height: min(46svh, 360px);
+  width: auto;
+  display: none;
+  filter: drop-shadow(0 0 40px rgb(255 190 110 / 55%));
+  animation: bvda-float 7s ease-in-out infinite;
+  z-index: 0;
+}
+.bvda-lamp.is-l { left: max(2vw, calc(50% - 560px)); }
+.bvda-lamp.is-r { right: max(2vw, calc(50% - 560px)); animation-delay: -3.5s; }
+@media (min-width: 1000px) {
+  .bvda-lamp { display: block; }
+}
+.bvda-card,
+.bvda-films {
+  position: relative;
+  z-index: 1;
+}
+
+/* Thư hiện lần lượt từng đoạn */
+.bvda-letter > * {
+  animation: bvda-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bvda-letter > :nth-child(n + 5) { animation-delay: 0.1s; }
+.bvda-letter .bvda-body:nth-of-type(1) { animation-delay: 0.35s; }
+.bvda-letter .bvda-body:nth-of-type(2) { animation-delay: 0.7s; }
+.bvda-letter .bvda-body:nth-of-type(3) { animation-delay: 1.05s; }
+.bvda-letter .bvda-closing { animation-delay: 1.4s; }
+.bvda-letter .bvda-sign { animation-delay: 1.65s; }
+.bvda-letter .bvda-btn { animation-delay: 1.9s; }
+
+/* QR phát sáng nhẹ */
+.bvda-qr {
+  box-shadow: 0 0 0 6px rgb(200 154 99 / 14%), 0 10px 30px -14px rgb(63 32 11 / 55%);
+  transition: transform 0.25s;
+}
+.bvda-qr:hover { transform: scale(1.02); }
+
+/* Đốm sáng */
+.bvda-motes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bvda-motes i {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe2ad, rgb(255 190 110 / 0%) 70%);
+  opacity: 0;
+  animation: bvda-mote 12s linear infinite;
+}
+@keyframes bvda-float {
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 14px)); }
+}
+@keyframes bvda-mote {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.85; }
+  100% { transform: translateY(-100svh); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bvda-lamp, .bvda-motes i, .bvda-letter > * { animation: none; }
+  .bvda-motes i { opacity: 0.4; }
 }
