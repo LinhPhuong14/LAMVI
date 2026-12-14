@@ -114,51 +114,6 @@ function LampStage() {
   )
 }
 
-// Mặt trống đồng Đông Sơn đúng bố cục thật: sao 14 cánh ở tâm → vòng tròn có chấm tâm → vòng chim Lạc bay ngược chiều kim đồng hồ →
-// vành răng cưa → vạch ngắn ngoài cùng. Dựng bằng toán (nét đều, không "gãy"), đặt mờ ở đỉnh trang cho đỡ trống.
-const pol = (r, a) => `${(200 + r * Math.cos(a)).toFixed(1)} ${(200 + r * Math.sin(a)).toFixed(1)}`
-const DRUM = (() => {
-  const star = Array.from({ length: 28 }, (_, i) => pol(i % 2 ? 30 : 58, (i * Math.PI) / 14 - Math.PI / 2))
-  const teeth = Array.from({ length: 96 }, (_, i) => pol(i % 2 ? 153 : 184, (i * Math.PI) / 48))
-  const ticks = Array.from({ length: 96 }, (_, i) => {
-    const a = (i * Math.PI * 2) / 96
-    return `M${pol(190, a)}L${pol(i % 4 ? 194 : 198, a)}`
-  }).join('')
-  const circles = Array.from({ length: 24 }, (_, i) => {
-    const a = (i * Math.PI * 2) / 24
-    return [200 + 84 * Math.cos(a), 200 + 84 * Math.sin(a)].map((n) => +n.toFixed(1))
-  })
-  const birds = Array.from({ length: 14 }, (_, i) => {
-    const a = (i * Math.PI * 2) / 14
-    return { x: +(200 + 127 * Math.cos(a)).toFixed(1), y: +(200 + 127 * Math.sin(a)).toFixed(1), rot: +(((a - Math.PI / 2) * 180) / Math.PI).toFixed(1) }
-  })
-  return { star: `M${star.join('L')}Z`, teeth: `M${teeth.join('L')}Z`, ticks, circles, birds }
-})()
-// Chim Lạc cách điệu: mỏ dài, thân thon, cánh giương, đuôi xoè (hướng sang phải, gốc toạ độ ở giữa thân)
-const BIRD = 'M-13 -0.6L-5 -1.4L-5 0.4ZM-8 0C-4 -3 2 -3 5 -0.6C2 2.4 -4 2.6 -8 0ZM-2 -1.8C-1 -6 3 -7 6 -6C4 -4 2 -2.6 1 -1.4ZM4 -0.8L12 -3L10 0L12 3L4 0.8Z'
-const Drum = () => (
-  <svg className="bvda-drum" viewBox="0 0 400 400" aria-hidden="true">
-    <g fill="none">
-      {[196, 188, 150, 146, 108, 104, 64, 60, 24].map((r, i) => (
-        <circle key={r} cx="200" cy="200" r={r} className={i % 2 ? 'thin' : ''} />
-      ))}
-      <path d={DRUM.star} />
-      <path d={DRUM.teeth} className="thin" />
-      <path d={DRUM.ticks} className="thin" />
-      {DRUM.circles.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="6.2" className="thin" />
-      ))}
-    </g>
-    {DRUM.circles.map(([x, y], i) => (
-      <circle key={i} cx={x} cy={y} r="1.3" className="dot" />
-    ))}
-    {DRUM.birds.map((b) => (
-      <path key={b.rot} d={BIRD} className="bird" transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(1.35)`} />
-    ))}
-    <circle cx="200" cy="200" r="6" className="dot" />
-  </svg>
-)
-// Sóng núi lượn xa gần ở chân trang (nét sống vàng mảnh, mờ dần lên trên) — giữ phần sóng, không có mây vân
 const Hills = () => (
   <svg className="bvda-hills" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -383,7 +338,6 @@ export default function BvdaPage() {
     <main className="bvda" data-step={step}>
       <div className="bvda-glow" aria-hidden="true" />
       <div className="bvda-van-layer" aria-hidden="true">
-        <Drum />
         <Hills />
       </div>
       <div className="bvda-motes" aria-hidden="true">
@@ -403,6 +357,8 @@ export default function BvdaPage() {
       )}
       {step === 'qr' && (
         <Paper className="bvda-qr-card">
+          <img className="bvda-sticker bvda-sticker-tl" src="/images/bvda/sticker-trau.webp" alt="" width="321" height="450" decoding="async" aria-hidden="true" />
+          <img className="bvda-sticker bvda-sticker-br" src="/images/bvda/sticker-den.webp" alt="" width="361" height="410" decoding="async" aria-hidden="true" />
           <p className="bvda-eyebrow">Quét để mở thư</p>
           <h1 className="bvda-title">Thư chào Hội đồng</h1>
           <Lotus />
