@@ -320,13 +320,24 @@
 
 /* Đèn bay lên khi mở thư */
 .bvda-risers { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
-.bvda-risers img {
+.bvda-risers i {
   position: absolute;
   bottom: 0;
-  width: auto;
   opacity: 0;
-  filter: drop-shadow(0 0 28px rgb(255 190 110 / 70%));
-  animation: bvda-ascend 8s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+  border-radius: 46% 46% 40% 40% / 38% 38% 30% 30%;
+  background: radial-gradient(ellipse at 50% 70%, #fff3c4 0%, #ffc66b 38%, #e8902f 72%, #b25a17 100%);
+  box-shadow: 0 0 22px 8px rgb(255 176 80 / 55%), 0 0 70px 24px rgb(255 150 50 / 30%);
+  animation: bvda-ascend 3.4s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+.bvda-risers i::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -5%;
+  height: 8%;
+  border-radius: 2px;
+  background: #7a3d10;
 }
 .bvda-lamp { z-index: 0; }
 .bvda-letter { animation: bvda-unfold 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: 50% 100%; }
@@ -343,4 +354,116 @@
 @media (prefers-reduced-motion: reduce) {
   .bvda-risers { display: none; }
   .bvda-letter { animation: none; }
+}
+
+/* Điện thoại: góc thiệp nhỏ lại và chừa lề để không chạm chữ */
+@media (max-width: 600px) {
+  .bvda-corner { width: 22px; height: 22px; }
+  .bvda-corner.is-tl, .bvda-corner.is-tr { top: 10px; }
+  .bvda-corner.is-bl, .bvda-corner.is-br { bottom: 10px; }
+  .bvda-corner.is-tl, .bvda-corner.is-bl { left: 10px; }
+  .bvda-corner.is-tr, .bvda-corner.is-br { right: 10px; }
+  .bvda-card { padding: calc(clamp(18px, 3.6svh, 40px) + 6px) 26px; }
+}
+.bvda-release-hint { position: fixed; left: 0; right: 0; bottom: 8svh; margin: 0; text-align: center; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.5rem; color: #ead6b7; animation: bvda-rise 0.8s ease both; }
+
+/* ===== Thư hiện ra ===== */
+/* Tờ giấy mở ra từ giữa (clip-path), quét một vệt sáng, góc thiệp vẽ dần, ấn đỏ nâu đóng xuống */
+.bvda-letter { animation: bvda-paper 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bvda-letter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 236 190 / 70%) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: bvda-shine 1.6s 0.9s ease-out forwards;
+}
+.bvda-letter .bvda-corner { stroke-dasharray: 140; stroke-dashoffset: 140; animation: bvda-draw 1.2s 0.6s ease-out forwards; }
+.bvda-letter > * { animation: none; }
+.bvda-letter > .bvda-btn { animation: bvda-rise 0.7s 1.2s ease both; }
+.bvda-seal {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c89a63, #8b5e3c 60%, #5f3e22);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 40%);
+  animation: bvda-stamp 0.7s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+/* Từng từ rõ dần từ mờ nhoè */
+.bvda-w { opacity: 0; filter: blur(5px); display: inline-block; transform: translateY(5px); transition: opacity 0.45s, filter 0.45s, transform 0.45s; }
+.bvda-w.is-on { opacity: 1; filter: none; transform: none; }
+@keyframes bvda-paper {
+  from { opacity: 0; clip-path: inset(48% 0 48% 0 round 6px); transform: scale(0.96); }
+  60% { opacity: 1; }
+  to { clip-path: inset(0 round 6px); transform: none; }
+}
+@keyframes bvda-shine { to { transform: translateX(120%); } }
+@keyframes bvda-draw { to { stroke-dashoffset: 0; } }
+@keyframes bvda-stamp { from { opacity: 0; transform: scale(2.4) translateY(-20px); } }
+@media (prefers-reduced-motion: reduce) {
+  .bvda-letter, .bvda-letter::after, .bvda-letter .bvda-corner, .bvda-seal, .bvda-letter > .bvda-btn { animation: none; }
+  .bvda-letter .bvda-corner { stroke-dashoffset: 0; }
+  .bvda-letter::after { display: none; }
+  .bvda-w { opacity: 1; filter: none; transform: none; transition: none; }
+}
+/* Màn thấp: góc thiệp không chạm dòng tiêu đề */
+@media (max-height: 700px) { .bvda-corner { display: none; } }
+
+/* ===== Video chiếu ngang ===== */
+.bvda-unmute { position: absolute; right: 14px; bottom: 14px; z-index: 6; min-height: 38px; padding: 0 18px; }
+/* Điện thoại đang dọc: xoay cả khung 90° để video luôn chiếu ngang, lấp kín màn hình */
+@media (orientation: portrait) and (max-width: 700px) {
+  .bvda[data-step='films'] { padding: 0; }
+  .bvda[data-step='films'] .bvda-brand,
+  .bvda[data-step='films'] .bvda-films > .bvda-eyebrow,
+  .bvda[data-step='films'] .bvda-note { display: none; }
+  .bvda[data-step='films'] .bvda-films {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100svh;
+    height: 100vw;
+    max-height: none;
+    transform-origin: 0 0;
+    transform: rotate(90deg);
+    z-index: 5;
+    background: #000;
+    animation: none;
+  }
+  .bvda[data-step='films'] .bvda-frame { flex: 1; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .bvda[data-step='films'] .bvda-frame video { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+  .bvda[data-step='films'] .bvda-steps { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; pointer-events: none; }
+}
+
+/* ===== Chi tiết trang trí ===== */
+.bvda-lotus { display: block; width: 120px; height: 20px; margin: 6px auto 4px; stroke: #c89a63; stroke-width: 1; fill: #c89a63; opacity: 0.9; }
+.bvda-card .bvda-eyebrow::before, .bvda-card .bvda-eyebrow::after { content: '◆'; margin: 0 0.7em; font-size: 0.55em; vertical-align: 0.15em; color: #c89a63; }
+.bvda-cloud { position: absolute; bottom: 12px; width: 84px; height: 28px; stroke: #c89a63; stroke-width: 1.2; opacity: 0.35; pointer-events: none; }
+.bvda-cloud.is-l { left: 44px; }
+.bvda-cloud.is-r { right: 44px; transform: scaleX(-1); }
+.bvda-letter .bvda-btn { position: relative; z-index: 1; }
+/* Khung video: bốn góc caramel + ánh viền */
+.bvda-frame { position: relative; box-shadow: 0 0 0 1px rgb(200 154 99 / 45%), 0 0 70px 6px rgb(214 156 52 / 25%); }
+.bvda-fc { position: absolute; z-index: 2; width: 18px; height: 18px; border: 0 solid #c89a63; pointer-events: none; }
+.bvda-fc.is-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.bvda-fc.is-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.bvda-fc.is-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.bvda-fc.is-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+.bvda-films > .bvda-eyebrow::before, .bvda-films > .bvda-eyebrow::after { content: '◆'; margin: 0 0.7em; font-size: 0.55em; vertical-align: 0.15em; color: #c89a63; }
+@media (max-height: 520px) { .bvda-cloud, .bvda-lotus { display: none; } }
+@media (max-width: 420px) { .bvda-cloud { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .bvda-lotus { animation: bvda-rise 1s 0.4s ease both; } }
+
+/* Điện thoại ngang: thư xếp hàng, nút "Xem video ngay" nằm cùng hàng chữ ký (không chồng chữ) */
+@media (max-height: 520px) {
+  .bvda-letter { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .bvda-letter > h1, .bvda-letter > .bvda-body { flex: 0 0 100%; }
+  .bvda-letter .bvda-btn { position: static; margin: 0 0 0 auto; align-self: center; }
+  .bvda-seal { display: none; }
 }
