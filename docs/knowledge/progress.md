@@ -364,3 +364,7 @@ PO cho phép xử lý conflict và merge `feat/phong-thu` vào master. Giữ tit
 ### Trang /bvda — D-165 (2026-12-14)
 
 QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông Hồ tự chiếu liền (một thẻ `<video>`, đổi `src` khi `ended`). Visual theo phong thư web (nền đêm ấm, giấy ivory, Dancing Script/Patrick Hand). File: `src/bvda/` (đặt ngoài `src/pages` vì quy tắc G-08 cấm chữ Việt trong JSX), route `/bvda` ở `src/routes.jsx`. Test: `src/bvda/BvdaPage.test.jsx`. Còn lại: lời thư chính thức.
+
+### /bvda — hình dán Đông Hồ (D-166, 2026-12-14)
+
+Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-trái, `sticker-den.webp` dưới-phải), CSS `.bvda-sticker*` trong `src/bvda/bvda.css`, có hiệu ứng dán vào và tôn trọng `prefers-reduced-motion`. Gỡ mặt trống đồng SVG. Đã đo 390×844, 360×640, 1280×800: sticker nằm trong màn hình, trang không cuộn.

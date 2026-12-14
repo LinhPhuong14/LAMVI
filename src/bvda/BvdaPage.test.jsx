@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// /bvda: QR → đèn trời bay → thư chạy chữ theo tốc độ viết → tự chiếu video giấy dó rồi Đông Hồ
+// /bvda: QR → chuỗi đèn (Tứ Linh bật, 4 bộ dàn ra, cung parabol, thu vào thư) → thư hiện, chạy chữ theo tốc độ viết → tự chiếu video giấy dó rồi Đông Hồ
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { mockApi, renderAt } from '../test/renderApp.jsx'
 
 beforeEach(() => {
@@ -27,17 +27,20 @@ describe('/bvda', () => {
     expect(await screen.findByRole('heading', { name: 'Thư chào Hội đồng' })).toBeTruthy()
     expect((await screen.findByAltText(/Mã QR/)).getAttribute('src')).toMatch(/^data:image\/png/)
     fireEvent.click(screen.getByRole('button', { name: /Mở thư/ }))
-    expect(screen.getByText('Đèn đang thắp…')).toBeTruthy()
-    expect(document.querySelector('.bvda-letter')).toBeNull()
-    await wait(3700)
-    expect(document.querySelector('.bvda-letter')).not.toBeNull()
-    expect(screen.queryByText('Đèn đang thắp…')).toBeNull()
+    // Chuỗi đèn chạy trước: 5 bộ đèn (Tứ Linh ở giữa), lá thư đã dựng nhưng ẩn (opacity 0), chưa viết chữ
+    expect(document.querySelectorAll('.bvda-sl').length).toBe(5)
+    expect(document.querySelector('.bvda-sl.is-lead').getAttribute('src')).toContain('tu-linh')
+    expect(document.querySelector('.bvda-letter').classList.contains('is-pending')).toBe(true)
+    await wait(3000)
+    expect(on()).toBe(0)
+    await wait(4700)
+    expect(document.querySelector('.bvda-letter').classList.contains('is-shown')).toBe(true)
   })
 
   it('chữ chạy từng từ theo tốc độ viết, đọc xong tự chiếu giấy dó rồi Đông Hồ', async () => {
     renderAt('/bvda?xem=1')
-    expect(await screen.findByText('Đèn đang thắp…')).toBeTruthy()
-    await wait(3700)
+    await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
+    await wait(7700)
     expect(document.querySelector('h1').textContent).toContain('Kính gửi Hội đồng')
     expect(on()).toBe(0)
     await wait(275 * 5 + 10)
@@ -61,8 +64,8 @@ describe('/bvda', () => {
       return this.muted ? Promise.resolve() : Promise.reject(new Error('NotAllowed'))
     })
     renderAt('/bvda?xem=1')
-    expect(await screen.findByText('Đèn đang thắp…')).toBeTruthy()
-    await wait(3700)
+    await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
+    await wait(7700)
     fireEvent.click(screen.getByRole('button', { name: 'Xem video ngay' }))
     await wait(50)
     expect(video().muted).toBe(true)
