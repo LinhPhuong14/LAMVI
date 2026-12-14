@@ -1,39 +1,72 @@
 // @vitest-environment jsdom
-// /bvda: QR → thư chào Hội đồng → video giấy dó rồi tới Đông Hồ tự chiếu liền nhau
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+// /bvda: QR → đèn trời bay → thư chạy chữ theo tốc độ đọc → tự chiếu video giấy dó rồi Đông Hồ
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { mockApi, renderAt } from '../test/renderApp.jsx'
 
 beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
   mockApi({})
   HTMLMediaElement.prototype.load = vi.fn()
   HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve())
 })
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 const video = () => document.querySelector('.bvda-frame video')
 const src = () => video().querySelector('source').getAttribute('src')
+const wait = (ms) => act(async () => { await vi.advanceTimersByTimeAsync(ms) })
+const on = () => document.querySelectorAll('.bvda-w.is-on').length
+const all = () => document.querySelectorAll('.bvda-w').length
 
 describe('/bvda', () => {
-  it('hiện QR trỏ tới ?xem=1, bấm vào mở thư', async () => {
+  it('hiện QR; bấm vào QR thì đèn bay trước, thư hiện sau (không chồng nhau)', async () => {
     renderAt('/bvda')
     expect(await screen.findByRole('heading', { name: 'Thư chào Hội đồng' })).toBeTruthy()
-    const img = await screen.findByAltText(/Mã QR/)
-    expect(img.getAttribute('src')).toMatch(/^data:image\/png/)
+    expect((await screen.findByAltText(/Mã QR/)).getAttribute('src')).toMatch(/^data:image\/png/)
     fireEvent.click(screen.getByRole('button', { name: /Mở thư/ }))
-    expect(screen.getByText('Kính gửi Hội đồng,')).toBeTruthy()
+    expect(screen.getByText('Đèn đang thắp…')).toBeTruthy()
+    expect(document.querySelector('.bvda-letter')).toBeNull()
+    await wait(3700)
+    expect(document.querySelector('.bvda-letter')).not.toBeNull()
+    expect(screen.queryByText('Đèn đang thắp…')).toBeNull()
   })
 
-  it('quét QR (?xem=1) vào thẳng thư, rồi giấy dó chiếu trước, hết thì Đông Hồ liền sau', async () => {
+  it('chữ chạy từng từ theo tốc độ đọc, đọc xong tự chiếu giấy dó rồi Đông Hồ', async () => {
     renderAt('/bvda?xem=1')
-    expect(await screen.findByText('Kính gửi Hội đồng,')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Xem video' }))
-    await waitFor(() => expect(video()).not.toBeNull())
+    expect(await screen.findByText('Đèn đang thắp…')).toBeTruthy()
+    await wait(3700)
+    expect(document.querySelector('h1').textContent).toContain('Kính gửi Hội đồng')
+    expect(on()).toBe(0)
+    await wait(330 * 5 + 10)
+    expect(on()).toBeGreaterThanOrEqual(4)
+    expect(on()).toBeLessThan(all())
+    expect(video()).toBeNull()
+    await wait(330 * all() + 50)
+    expect(on()).toBe(all())
+    expect(video()).toBeNull()
+    await wait(2600)
+    expect(video()).not.toBeNull()
     expect(src()).toContain('lang-giay-do')
-    expect(HTMLMediaElement.prototype.play).toHaveBeenCalled()
     await act(async () => fireEvent.ended(video()))
     expect(src()).toContain('tranh-dong-ho')
-    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2)
     await act(async () => fireEvent.ended(video()))
     expect(screen.getByRole('button', { name: 'Xem lại video' })).toBeTruthy()
+  })
+
+  it('"Xem video ngay" bỏ qua chạy chữ; tự phát bị chặn tiếng thì phát tắt tiếng + nút Bật tiếng', async () => {
+    HTMLMediaElement.prototype.play = vi.fn(function () {
+      return this.muted ? Promise.resolve() : Promise.reject(new Error('NotAllowed'))
+    })
+    renderAt('/bvda?xem=1')
+    expect(await screen.findByText('Đèn đang thắp…')).toBeTruthy()
+    await wait(3700)
+    fireEvent.click(screen.getByRole('button', { name: 'Xem video ngay' }))
+    await wait(50)
+    expect(video().muted).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Bật tiếng' }))
+    expect(video().muted).toBe(false)
   })
 })

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CRAFT_FILMS } from '../data/craftFilms.js'
 import { pickFilmSrc } from '../lib/filmSrc.js'
@@ -41,18 +41,21 @@ const MOTES = Array.from({ length: 22 }, (_, i) => ({
 // Đèn catalog lơ lửng, toả sáng sau tờ giấy
 const Lamp = ({ slug, side }) => <img className={`bvda-lamp is-${side}`} src={`/images/lamps/${slug}-cutout.webp`} alt="" width="120" height="286" loading="eager" decoding="async" />
 
-// Đèn bay lên khi mở thư: năm mẫu đèn catalog thả lên lần lượt, lắc nhẹ rồi mờ dần
-const RISERS = [
-  { slug: 'tu-linh', left: '8%', h: 150, delay: 0, dur: 5 },
-  { slug: 'thu-hoach', left: '82%', h: 170, delay: 0.25, dur: 5.6 },
-  { slug: 'phuc-loc-song-toan', left: '24%', h: 120, delay: 0.7, dur: 4.6 },
-  { slug: 'tam-duong-khai-thai', left: '68%', h: 130, delay: 1, dur: 5.2 },
-  { slug: 'lon-dan', left: '46%', h: 100, delay: 1.5, dur: 6 },
+// Đèn trời (đèn lồng thả ánh sáng) bay lên khi mở thư: vẽ bằng CSS, không dùng đèn LAMVI
+const RELEASE_MS = 3600
+const LANTERNS = [
+  { left: '10%', w: 34, delay: 0, dur: 3.4 },
+  { left: '78%', w: 44, delay: 0.2, dur: 3.6 },
+  { left: '28%', w: 28, delay: 0.4, dur: 3.2 },
+  { left: '62%', w: 30, delay: 0.6, dur: 3.4 },
+  { left: '46%', w: 38, delay: 0.8, dur: 3.6 },
+  { left: '88%', w: 24, delay: 1, dur: 3.2 },
+  { left: '4%', w: 26, delay: 1.1, dur: 3.3 },
 ]
 const Risers = () => (
   <div className="bvda-risers" aria-hidden="true">
-    {RISERS.map((r) => (
-      <img key={r.slug} src={`/images/lamps/${r.slug}-cutout.webp`} alt="" style={{ left: r.left, height: r.h, animationDelay: `${r.delay}s`, animationDuration: `${r.dur}s` }} />
+    {LANTERNS.map((r) => (
+      <i key={r.left} style={{ left: r.left, width: r.w, height: r.w * 1.3, animationDelay: `${r.delay}s`, animationDuration: `${r.dur}s` }} />
     ))}
   </div>
 )
@@ -64,11 +67,28 @@ const Corner = ({ pos }) => (
     <circle cx="14" cy="14" r="2" />
   </svg>
 )
+// Hoa sen giữa hai nét mảnh: đường phân cách tinh tế (hoạ tiết sen theo design rules)
+const Lotus = ({ className = '' }) => (
+  <svg className={`bvda-lotus ${className}`.trim()} viewBox="0 0 120 20" aria-hidden="true">
+    <path d="M2 10h44M74 10h44" fill="none" />
+    <path d="M60 3c3 3 5 6 5 10-2-1-4-1-5 0-1-1-3-1-5 0 0-4 2-7 5-10Zm-9 4c3 1 5 4 6 7-2 0-4 1-5 2-1-3-2-6-1-9Zm18 0c1 3 0 6-1 9-1-1-3-2-5-2 1-3 3-6 6-7Z" />
+    <circle cx="50" cy="10" r="1.6" />
+    <circle cx="70" cy="10" r="1.6" />
+  </svg>
+)
+// Mây cuộn mờ ở chân thiệp
+const Cloud = ({ pos }) => (
+  <svg className={`bvda-cloud is-${pos}`} viewBox="0 0 120 40" aria-hidden="true">
+    <path d="M4 34c0-8 7-12 14-10 1-8 12-12 19-7 4-6 15-6 18 2 7-4 15 1 14 8 6-1 11 3 11 7M24 34c0-4 4-6 8-5M60 34c0-3 3-5 6-4" fill="none" />
+  </svg>
+)
 const Paper = ({ className, children, ...rest }) => (
   <section className={`bvda-card ${className}`} {...rest}>
     {['tl', 'tr', 'bl', 'br'].map((c) => (
       <Corner key={c} pos={c} />
     ))}
+    <Cloud pos="l" />
+    <Cloud pos="r" />
     {children}
   </section>
 )
@@ -92,23 +112,57 @@ function QrCode({ url, onOpen }) {
   )
 }
 
+// Tốc độ đọc của Hội đồng: ~180 từ/phút → 330 ms mỗi từ. Chữ hiện dần theo từng từ, đọc xong nghỉ một nhịp rồi tự chiếu video.
+const WORD_MS = 330
+const PAUSE_MS = 2500
+const words = (t) => t.split(' ')
+
 function Letter({ onNext }) {
   const L = BVDA_LETTER
+  const pieces = [
+    { key: 'g', tag: 'h1', cls: 'bvda-hand', text: L.greeting, id: 'bvda-greet' },
+    ...L.body.map((t, i) => ({ key: `b${i}`, tag: 'p', cls: 'bvda-body', text: t })),
+    { key: 'c', tag: 'p', cls: 'bvda-hand bvda-closing', text: L.closing },
+    { key: 's', tag: 'p', cls: 'bvda-hand bvda-sign', text: L.signature },
+  ]
+  const total = pieces.reduce((n, p) => n + words(p.text).length, 0)
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (quiet) {
+      // Giảm chuyển động: hiện đủ chữ ngay, vẫn chờ đúng thời gian đọc
+      const t = setTimeout(onNext, total * WORD_MS + PAUSE_MS)
+      return () => clearTimeout(t)
+    }
+    const id = setInterval(() => setShown((n) => Math.min(n + 1, total)), WORD_MS)
+    return () => clearInterval(id)
+  }, [total, onNext])
+  useEffect(() => {
+    if (shown < total) return
+    const t = setTimeout(onNext, PAUSE_MS)
+    return () => clearTimeout(t)
+  }, [shown, total, onNext])
+
+  let at = 0
   return (
     <Paper className="bvda-letter" aria-labelledby="bvda-greet">
+      <span className="bvda-seal" aria-hidden="true" />
       <p className="bvda-eyebrow">Thư chào Hội đồng</p>
-      <h1 id="bvda-greet" className="bvda-hand">
-        {L.greeting}
-      </h1>
-      {L.body.map((p) => (
-        <p key={p} className="bvda-body">
-          {p}
-        </p>
+      <Lotus />
+      {pieces.map(({ key, tag: Tag, cls, text, id }) => (
+        <Tag key={key} id={id} className={cls}>
+          {words(text).map((w, k) => {
+            const n = at++
+            return (
+              <span key={k}>
+                <span className={`bvda-w${n < shown ? ' is-on' : ''}`}>{w}</span>{' '}
+              </span>
+            )
+          })}
+        </Tag>
       ))}
-      <p className="bvda-hand bvda-closing">{L.closing}</p>
-      <p className="bvda-hand bvda-sign">{L.signature}</p>
-      <button type="button" className="bvda-btn" onClick={onNext} autoFocus>
-        Xem video
+      <button type="button" className="bvda-btn" onClick={onNext}>
+        Xem video ngay
       </button>
     </Paper>
   )
@@ -119,17 +173,41 @@ function Films({ onDone }) {
   const ref = useRef(null)
   const [index, setIndex] = useState(0)
   const [blocked, setBlocked] = useState(false)
+  const [muted, setMuted] = useState(false)
   const item = BVDA_FILMS[index]
   // Chỉ dựng sau khi bấm "Xem video" (client) nên chọn bản nhẹ/đầy đủ ở đây không lệch hydrate
   const src = pickFilmSrc(item.film)
 
+  // Quay ngang: thử toàn màn hình + khoá hướng ngang (Android); nơi không hỗ trợ (iPhone) thì CSS xoay khung video 90° khi máy đang dọc
+  useEffect(() => {
+    try {
+      document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then?.(() => screen.orientation?.lock?.('landscape')?.catch?.(() => {}))?.catch?.(() => {})
+    } catch {
+      /* không cho toàn màn hình: dùng khung xoay bằng CSS */
+    }
+    return () => {
+      try {
+        screen.orientation?.unlock?.()
+        if (document.fullscreenElement) document.exitFullscreen?.()?.catch?.(() => {})
+      } catch {
+        /* bỏ qua */
+      }
+    }
+  }, [])
+  // Tự phát không có thao tác bấm (vừa quét QR) thì trình duyệt chỉ cho phát khi tắt tiếng → thử có tiếng trước, bị chặn thì tắt tiếng và hiện nút bật tiếng
   useEffect(() => {
     const v = ref.current
     if (!v) return
     v.load()
     Promise.resolve(v.play?.())
       .then(() => setBlocked(false))
-      .catch(() => setBlocked(true))
+      .catch(() => {
+        v.muted = true
+        setMuted(true)
+        Promise.resolve(v.play?.())
+          .then(() => setBlocked(false))
+          .catch(() => setBlocked(true))
+      })
   }, [index])
 
   const ended = () => (index + 1 < BVDA_FILMS.length ? setIndex(index + 1) : onDone())
@@ -139,10 +217,26 @@ function Films({ onDone }) {
         Phần {index + 1}/{BVDA_FILMS.length} · {item.title}
       </p>
       <div className="bvda-frame">
+        <i className="bvda-fc is-tl" aria-hidden="true" />
+        <i className="bvda-fc is-tr" aria-hidden="true" />
+        <i className="bvda-fc is-bl" aria-hidden="true" />
+        <i className="bvda-fc is-br" aria-hidden="true" />
         <video ref={ref} controls playsInline preload="auto" poster={item.film.poster} aria-label={item.title} onEnded={ended}>
           <source src={src} type="video/mp4" />
         </video>
       </div>
+      {muted && !blocked && (
+        <button
+          type="button"
+          className="bvda-btn bvda-unmute"
+          onClick={() => {
+            ref.current.muted = false
+            setMuted(false)
+          }}
+        >
+          Bật tiếng
+        </button>
+      )}
       {blocked && <p className="bvda-note">Trình duyệt chưa tự phát được. Bấm nút phát trên video để tiếp tục.</p>}
       <ol className="bvda-steps" aria-hidden="true">
         {BVDA_FILMS.map((f, i) => (
@@ -158,11 +252,19 @@ export default function BvdaPage() {
   const origin = useSyncExternalStore(subscribe, () => window.location.origin, () => '')
   // ?xem=1 là đường dẫn trong mã QR: người quét vào thẳng thư. Trang gốc /bvda chỉ hiện QR.
   const scanned = params.get('xem') === '1'
-  const [step, setStep] = useState(scanned ? 'letter' : 'qr')
+  // Quét xong (điện thoại): đèn bay lên trước ('release'), bay hết mới hiện thư — hai thứ không bao giờ chồng nhau
+  const [step, setStep] = useState(scanned ? 'release' : 'qr')
   const open = () => {
     setParams({ xem: '1' })
-    setStep('letter')
+    setStep('release')
   }
+  const toFilms = useCallback(() => setStep('films'), [])
+  useEffect(() => {
+    if (step !== 'release') return
+    const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const id = setTimeout(() => setStep('letter'), quiet ? 0 : RELEASE_MS)
+    return () => clearTimeout(id)
+  }, [step])
   useEffect(() => {
     document.title = 'LAMVI · Thư chào Hội đồng'
   }, [])
@@ -178,8 +280,9 @@ export default function BvdaPage() {
       <header className="bvda-brand">
         <img src="/images/brand/logotype.svg" alt="LAMVI" width="120" height="33" />
       </header>
-      {step === 'letter' && <Risers />}
-      {step !== 'films' && (
+      {step === 'release' && <Risers />}
+      {step === 'release' && <p className="bvda-release-hint">Đèn đang thắp…</p>}
+      {(step === 'qr' || step === 'letter' || step === 'end') && (
         <>
           <Lamp slug="tu-linh" side="l" />
           <Lamp slug="thu-hoach" side="r" />
@@ -189,15 +292,17 @@ export default function BvdaPage() {
         <Paper className="bvda-qr-card">
           <p className="bvda-eyebrow">Quét để mở thư</p>
           <h1 className="bvda-title">Thư chào Hội đồng</h1>
+          <Lotus />
           {origin && <QrCode url={`${origin}/bvda?xem=1`} onOpen={open} />}
           <p className="bvda-body">Dùng camera điện thoại quét mã. Hoặc bấm vào mã để mở ngay trên màn hình này.</p>
         </Paper>
       )}
-      {step === 'letter' && <Letter onNext={() => setStep('films')} />}
+      {step === 'letter' && <Letter onNext={toFilms} />}
       {step === 'films' && <Films onDone={() => setStep('end')} />}
       {step === 'end' && (
         <Paper className="bvda-end">
           <h1 className="bvda-hand">Xin cảm ơn Hội đồng</h1>
+          <Lotus />
           <p className="bvda-body">Hai video đã chiếu xong.</p>
           <button type="button" className="bvda-btn" onClick={() => setStep('films')}>
             Xem lại video
