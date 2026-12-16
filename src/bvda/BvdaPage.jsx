@@ -10,17 +10,16 @@ import '@fontsource/patrick-hand/latin-400.css'
 import '@fontsource/patrick-hand/vietnamese-400.css'
 import './bvda.css'
 
-// Trang /bvda (bảo vệ đồ án): QR → (quét) thư chào hội đồng → hai video tự chiếu liền nhau.
-// [ASSUMPTION] Lời chào do BA soạn tạm theo tinh thần thương hiệu; người dùng chỉnh lại nội dung khi có bản chính thức.
+// Trang /bvda (bảo vệ đồ án): QR → (quét) thư cảm ơn Hội đồng → hai video tự chiếu liền nhau.
+// Nội dung thư là bản chính thức do người dùng cung cấp (D-168); tiêu đề "Kính gửi Hội đồng," là phần dựng của trang, không thuộc bản chính thức.
 const BVDA_LETTER = {
   greeting: 'Kính gửi Hội đồng,',
   body: [
-    'Xin chào quý thầy cô và quý thành viên Hội đồng. Chúng em là nhóm LAMVI, rất vui và biết ơn khi được trình bày dự án trước Hội đồng hôm nay.',
-    'LAMVI bắt đầu từ một chiếc đèn giấy dó mang tranh Đông Hồ, nơi nghề giấy của làng nghề truyền thống gặp một lời nhắn gửi hôm nay. Mỗi chiếc đèn đi kèm một phong thư QR để người tặng gửi đi lời chúc của riêng mình.',
-    'Sau lá thư này là hai đoạn phim ngắn về làng giấy dó và tranh Đông Hồ: những con người và công đoạn đã làm nên chiếc đèn. Xin mời Hội đồng cùng xem.',
+    'Nhân dịp bảo vệ đồ án tốt nghiệp, tập thể LAMVI xin gửi tới Quý Thầy Cô trong Hội đồng lời cảm ơn chân thành và sâu sắc nhất.',
+    'Cảm ơn Quý Thầy Cô đã dành thời gian lắng nghe, đánh giá và đưa ra những nhận xét quý báu, giúp chúng em nhìn nhận dự án toàn diện hơn và có thêm kinh nghiệm cho hành trình phía trước. Kính chúc Quý Thầy Cô luôn mạnh khỏe, hạnh phúc và thành công trong sự nghiệp giáo dục.',
   ],
   closing: 'Trân trọng,',
-  signature: 'Nhóm LAMVI',
+  signature: 'Tập thể LAMVI',
 }
 
 // Hai video chiếu theo thứ tự: làng nghề giấy dó trước, tranh Đông Hồ liền sau
