@@ -363,7 +363,7 @@ PO cho phép xử lý conflict và merge `feat/phong-thu` vào master. Giữ tit
 
 ### Trang /bvda — D-165 (2026-12-14)
 
-QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông Hồ tự chiếu liền (một thẻ `<video>`, đổi `src` khi `ended`). Visual theo phong thư web (nền đêm ấm, giấy ivory, Dancing Script/Patrick Hand). File: `src/bvda/` (đặt ngoài `src/pages` vì quy tắc G-08 cấm chữ Việt trong JSX), route `/bvda` ở `src/routes.jsx`. Test: `src/bvda/BvdaPage.test.jsx`. Còn lại: lời thư chính thức.
+QR → thư chào Hội đồng → video làng giấy dó rồi tranh Đông Hồ tự chiếu liền (một thẻ `<video>`, đổi `src` khi `ended`). Visual theo phong thư web (nền đêm ấm, giấy ivory, Dancing Script/Patrick Hand). File: `src/bvda/` (đặt ngoài `src/pages` vì quy tắc G-08 cấm chữ Việt trong JSX), route `/bvda` ở `src/routes.jsx`. Test: `src/bvda/BvdaPage.test.jsx`. Lời thư chính thức đã có (D-168).
 
 ### /bvda — hình dán Đông Hồ (D-166, 2026-12-14)
 
@@ -373,3 +373,6 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 
 `public/videos/{tranh-dong-ho,lang-giay-do}-1080.mp4` (x264 CRF 25, tối đa 4 Mbps, 37 và 50 MB, dưới giới hạn 100 MB/tệp tĩnh của Vercel) phóng từ bản 720p bằng ffmpeg (`hqdn3d,deband,scale lanczos,cas,unsharp`). `CRAFT_FILMS.*.srcHd`; `pickFilmSrcHd`/`wantsHdFilm` trong `src/lib/filmSrc.js`; chỉ `src/bvda/BvdaPage.jsx` dùng. Test: `src/lib/filmSrc.test.jsx`.
 
+### /bvda — nội dung thư chính thức (D-168, 2026-12-16)
+
+`BVDA_LETTER` trong `src/bvda/BvdaPage.jsx` thay bằng lời cảm ơn Hội đồng do người dùng cung cấp (hai đoạn + "Trân trọng, / Tập thể LAMVI"). Đo 390×844, 360×640, 320×568, 667×375, 1280×800: thư vừa một màn hình, không cuộn. Giọng đọc OpenAI TTS đang thử mẫu (gpt-4o-mini-tts, tts-1-hd), chưa chọn giọng, chưa tích hợp.
