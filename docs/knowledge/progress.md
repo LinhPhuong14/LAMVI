@@ -376,3 +376,8 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 ### /bvda — nội dung thư chính thức (D-168, 2026-12-16)
 
 `BVDA_LETTER` trong `src/bvda/BvdaPage.jsx` thay bằng lời cảm ơn Hội đồng do người dùng cung cấp (hai đoạn + "Trân trọng, / Tập thể LAMVI"). Đo 390×844, 360×640, 320×568, 667×375, 1280×800: thư vừa một màn hình, không cuộn. Giọng đọc OpenAI TTS đang thử mẫu (gpt-4o-mini-tts, tts-1-hd), chưa chọn giọng, chưa tích hợp.
+
+### /bvda — thư mới và QR bấm được (D-169, 2026-12-19)
+
+`BVDA_LETTER` thay bằng lời tri ân mới (lời chào + 3 đoạn + lời kết + ký tên). `Letter` tự đo và co cỡ chữ qua biến CSS `--fit` (tối thiểu 0,5) đến khi không tràn thẻ; chạy lại khi đổi cỡ màn hình và khi font tải xong. Đo 390×844, 360×640, 320×568, 667×375, 1280×800: nút nằm trong thẻ, trang không cuộn (320×568: `--fit` 0,76). QR có hiệu ứng hover/active/nhịp sáng; bấm QR đổi URL sang `?xem=1` và mở thư (kiểm bằng Playwright). Còn lại: nhãn "Hội đồng", giọng đọc theo thư mới.
+
