@@ -298,10 +298,10 @@
   padding: clamp(18px, 3.6svh, 40px) clamp(20px, 5vw, 44px);
 }
 .bvda-title { margin-bottom: clamp(8px, 2svh, 20px); font-size: clamp(1.6rem, 5.2svh, 2.8rem); }
-.bvda-hand { font-size: clamp(1.35rem, 3.6svh, 2.2rem); }
-.bvda-body { margin-top: clamp(6px, 1.4svh, 14px); font-size: clamp(0.92rem, 2.15svh, 1.18rem); line-height: 1.42; }
+.bvda-hand { font-size: calc(clamp(1.35rem, 3.6svh, 2.2rem) * var(--fit, 1)); }
+.bvda-body { margin-top: clamp(6px, 1.4svh, 14px); font-size: calc(clamp(0.92rem, 2.15svh, 1.18rem) * var(--fit, 1)); line-height: 1.42; }
 .bvda-closing { margin-top: clamp(8px, 2svh, 22px); }
-.bvda-sign { font-size: clamp(1.4rem, 3.4svh, 1.9rem); }
+.bvda-sign { font-size: calc(clamp(1.4rem, 3.4svh, 1.9rem) * var(--fit, 1)); }
 .bvda-letter .bvda-btn { margin-top: clamp(10px, 2.4svh, 26px); min-height: clamp(38px, 5.6svh, 46px); }
 .bvda-qr img, .bvda-qr-wait { width: min(260px, 64vw, 34svh); }
 .bvda-qr { margin-bottom: 0; }
@@ -314,9 +314,9 @@
 @media (max-height: 520px) {
   .bvda-card { width: min(100%, 880px); padding: 12px 28px; }
   .bvda-corner, .bvda-letter .bvda-eyebrow { display: none; }
-  .bvda-body { font-size: 0.86rem; line-height: 1.32; margin-top: 4px; }
-  .bvda-hand { font-size: 1.3rem; }
-  .bvda-closing, .bvda-sign { display: inline-block; margin: 6px 12px 0 0; font-size: 1.25rem; }
+  .bvda-body { font-size: calc(0.86rem * var(--fit, 1)); line-height: 1.32; margin-top: 4px; }
+  .bvda-hand { font-size: calc(1.3rem * var(--fit, 1)); }
+  .bvda-closing, .bvda-sign { display: inline-block; margin: 6px 12px 0 0; font-size: calc(1.25rem * var(--fit, 1)); }
   .bvda-letter .bvda-btn { position: absolute; right: 28px; bottom: 12px; margin: 0; }
   .bvda-qr-card { display: grid; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 0 24px; width: min(100%, 640px); }
   .bvda-qr-card .bvda-qr { grid-row: 1 / span 3; }
@@ -584,3 +584,13 @@
   .bvda-sticker-br { right: -8px; bottom: calc(clamp(60px, 16vw, 112px) * -0.46); }
 }
 @media (prefers-reduced-motion: reduce) { .bvda-sticker { animation: none; } }
+
+/* QR bấm được: nổi lên khi rê chuột, nhấn xuống khi chạm, viền sáng nhịp nhẹ báo hiệu bấm vào để mở thư (giữ nguyên bóng đổ nghỉ ở trên) */
+.bvda-qr { transition: transform 0.25s ease, box-shadow 0.25s ease; animation: bvda-qr-hint 3.2s ease-in-out 2.4s infinite; -webkit-tap-highlight-color: transparent; }
+.bvda-qr:hover { transform: translateY(-3px); box-shadow: 0 0 0 6px rgb(200 154 99 / 24%), 0 14px 30px -12px rgb(63 32 11 / 60%); animation: none; }
+.bvda-qr:active { transform: scale(0.97); box-shadow: 0 0 0 4px rgb(200 154 99 / 18%), 0 4px 12px -6px rgb(63 32 11 / 50%); animation: none; }
+@keyframes bvda-qr-hint {
+  0%, 100% { box-shadow: 0 0 0 6px rgb(200 154 99 / 14%), 0 10px 30px -14px rgb(63 32 11 / 55%); }
+  50% { box-shadow: 0 0 0 12px rgb(200 154 99 / 26%), 0 10px 30px -14px rgb(63 32 11 / 55%); }
+}
+@media (prefers-reduced-motion: reduce) { .bvda-qr { animation: none; transition: none; } }

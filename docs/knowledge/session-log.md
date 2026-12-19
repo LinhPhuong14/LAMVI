@@ -1017,4 +1017,5 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-14 (`feat/bvda-motif`): thay mặt trống SVG bằng hai sticker Đông Hồ ở góc thẻ QR (D-166). Cắt nền bằng loại bỏ giấy nối với rìa ảnh + bỏ mảnh vụn + lấy màu viền từ bên trong hình. Lint, test (421) và build xanh.
 - 2026-12-14 (`feat/bvda-hd`): người dùng mất tệp gốc video → lấy bản 720p trên web, phóng 1080p bằng ffmpeg (Real-ESRGAN không chạy được: không GPU) và cho `/bvda` dùng khi mạng tốt (D-167). Lint, build xanh; 3 test đỏ sẵn (multi-lamps, toggle-lines, web.independent) không liên quan.
 - 2026-12-16 (`feat/bvda-letter-text`): thay nội dung thư /bvda bằng bản chính thức (D-168). Thử giọng đọc OpenAI TTS (coral, sage, marin, shimmer, ballad, nova, tts-1-hd), mp3 ~0,5 MB / 31 s; chưa chọn giọng; đề xuất lưu mp3 trong public/audio thay vì DB. Cho phép host api.openai.com và lưu khóa OpenAI ở môi trường phiên.
+- 2026-12-19 (`feat/bvda-letter-v2`): thay nội dung thư /bvda bằng bản tri ân mới (D-169); thư dài làm nút tràn khỏi màn điện thoại nên thêm tự co cỡ chữ (`--fit`); QR thêm dấu hiệu bấm được. Giọng đọc OpenAI (cedar, B4) làm cho thư cũ, cần đọc lại theo thư mới.
 

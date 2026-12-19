@@ -10,16 +10,17 @@ import '@fontsource/patrick-hand/latin-400.css'
 import '@fontsource/patrick-hand/vietnamese-400.css'
 import './bvda.css'
 
-// Trang /bvda (bảo vệ đồ án): QR → (quét) thư cảm ơn Hội đồng → hai video tự chiếu liền nhau.
-// Nội dung thư là bản chính thức do người dùng cung cấp (D-168); tiêu đề "Kính gửi Hội đồng," là phần dựng của trang, không thuộc bản chính thức.
+// Trang /bvda (bảo vệ đồ án): QR → (quét) thư tri ân → hai video tự chiếu liền nhau.
+// Nội dung thư (lời chào, ba đoạn, lời kết, ký tên) là bản chính thức do người dùng cung cấp (D-169, thay D-168); không tự sửa chữ.
 const BVDA_LETTER = {
-  greeting: 'Kính gửi Hội đồng,',
+  greeting: 'Kính gửi quý thầy cô, gia đình, bạn bè và những người thân yêu,',
   body: [
-    'Nhân dịp bảo vệ đồ án tốt nghiệp, tập thể LAMVI xin gửi tới Quý Thầy Cô trong Hội đồng lời cảm ơn chân thành và sâu sắc nhất.',
-    'Cảm ơn Quý Thầy Cô đã dành thời gian lắng nghe, đánh giá và đưa ra những nhận xét quý báu, giúp chúng em nhìn nhận dự án toàn diện hơn và có thêm kinh nghiệm cho hành trình phía trước. Kính chúc Quý Thầy Cô luôn mạnh khỏe, hạnh phúc và thành công trong sự nghiệp giáo dục.',
+    'Hôm nay là một ngày đặc biệt đối với cả năm thành viên LAMVI. Không chỉ bởi đây là cột mốc đánh dấu một hành trình trưởng thành, mà còn bởi khoảnh khắc ấy có sự hiện diện của những người đáng kính và đáng quý nhất.',
+    'Trước khi câu chuyện về LAMVI được kể, hãy để ánh sáng của chiếc đèn này thay cho một lời tri ân. Bởi phía sau mỗi ánh sáng được thắp lên hôm nay là biết bao yêu thương, niềm tin và sự đồng hành thầm lặng.',
+    'LAMVI xin kính chúc quý thầy cô, gia đình và tất cả mọi người luôn mạnh khỏe, bình an và hạnh phúc. Mong rằng ánh sáng ấm áp hôm nay sẽ mang đến một niềm vui nhỏ và lưu lại một kỷ niệm đẹp trong lòng mỗi người.',
   ],
-  closing: 'Trân trọng,',
-  signature: 'Tập thể LAMVI',
+  closing: 'Với tất cả sự trân trọng, yêu thương và lòng biết ơn,',
+  signature: 'LAMVI.',
 }
 
 // Hai video chiếu theo thứ tự: làng nghề giấy dó trước, tranh Đông Hồ liền sau
@@ -190,6 +191,24 @@ function Letter({ onNext, active }) {
   ]
   const total = pieces.reduce((n, p) => n + words(p.text).length, 0)
   const [shown, setShown] = useState(0)
+  // Tự co cỡ chữ cho vừa một màn hình: thư dài trên màn thấp thì giảm dần (tối thiểu 50%) đến khi không còn tràn khỏi thẻ
+  const cardRef = useRef(null)
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return undefined
+    const fit = () => {
+      let f = 1
+      el.style.setProperty('--fit', '1')
+      while (el.scrollHeight > el.clientHeight + 1 && f > 0.5) {
+        f = Math.max(0.5, f - 0.03)
+        el.style.setProperty('--fit', f.toFixed(2))
+      }
+    }
+    fit()
+    document.fonts?.ready?.then(fit)
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
   useEffect(() => {
     if (!active) return
     const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -209,7 +228,7 @@ function Letter({ onNext, active }) {
 
   let at = 0
   return (
-    <Paper className={`bvda-letter${active ? ' is-shown' : ' is-pending'}`} aria-labelledby="bvda-greet" style={{ '--bvda-word': `${WORD_MS}ms` }}>
+    <Paper ref={cardRef} className={`bvda-letter${active ? ' is-shown' : ' is-pending'}`} aria-labelledby="bvda-greet" style={{ '--bvda-word': `${WORD_MS}ms` }}>
       <span className="bvda-seal" aria-hidden="true" />
       <p className="bvda-eyebrow">Thư chào Hội đồng</p>
       <div className="bvda-arc-slot" />

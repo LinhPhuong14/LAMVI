@@ -41,7 +41,7 @@ describe('/bvda', () => {
     renderAt('/bvda?xem=1')
     await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
     await wait(7700)
-    expect(document.querySelector('h1').textContent).toContain('Kính gửi Hội đồng')
+    expect(document.querySelector('h1').textContent).toContain('Kính gửi quý thầy cô, gia đình, bạn bè và những người thân yêu,')
     expect(on()).toBe(0)
     await wait(275 * 5 + 10)
     expect(on()).toBeGreaterThanOrEqual(4)
