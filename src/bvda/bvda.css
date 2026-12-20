@@ -594,3 +594,36 @@
   50% { box-shadow: 0 0 0 12px rgb(200 154 99 / 26%), 0 10px 30px -14px rgb(63 32 11 / 55%); }
 }
 @media (prefers-reduced-motion: reduce) { .bvda-qr { animation: none; transition: none; } }
+
+/* Nút giọng đọc thư: "Nghe giọng đọc" khi trình duyệt chặn tự phát, "Tắt tiếng"/"Bật tiếng" khi đang đọc */
+.bvda-voice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: clamp(6px, 1.4svh, 12px) auto 0;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgb(122 82 51 / 45%);
+  border-radius: 999px;
+  background: rgb(250 243 225 / 70%);
+  color: #6b4426;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+.bvda-voice svg { width: 17px; height: 17px; fill: currentcolor; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; }
+.bvda-voice svg path:first-child { stroke: none; }
+.bvda-voice svg path + path { fill: none; }
+.bvda-voice:hover { background: #fff7e6; }
+.bvda-voice:focus-visible { outline: 3px solid #c89a63; outline-offset: 3px; }
+.bvda-voice.is-call { background: #8b5e3c; color: #faf3e1; border-color: #8b5e3c; animation: bvda-voice-call 2.2s ease-in-out infinite; }
+@keyframes bvda-voice-call { 0%, 100% { box-shadow: 0 0 0 0 rgb(200 154 99 / 0%); } 50% { box-shadow: 0 0 0 8px rgb(200 154 99 / 28%); } }
+.bvda-letter.is-pending > .bvda-voice { opacity: 0; }
+@media (max-height: 520px) {
+  .bvda-letter .bvda-voice { margin: 0 8px 0 auto; min-height: 32px; align-self: center; }
+  .bvda-letter .bvda-voice + .bvda-btn { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bvda-voice.is-call { animation: none; } }

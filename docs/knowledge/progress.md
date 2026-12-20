@@ -381,3 +381,7 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 
 `BVDA_LETTER` thay bằng lời tri ân mới (lời chào + 3 đoạn + lời kết + ký tên). `Letter` tự đo và co cỡ chữ qua biến CSS `--fit` (tối thiểu 0,5) đến khi không tràn thẻ; chạy lại khi đổi cỡ màn hình và khi font tải xong. Đo 390×844, 360×640, 320×568, 667×375, 1280×800: nút nằm trong thẻ, trang không cuộn (320×568: `--fit` 0,76). QR có hiệu ứng hover/active/nhịp sáng; bấm QR đổi URL sang `?xem=1` và mở thư (kiểm bằng Playwright). Còn lại: nhãn "Hội đồng", giọng đọc theo thư mới.
 
+### /bvda — giọng đọc thư (D-170, 2026-12-20)
+
+`public/audio/bvda-letter.mp3` (+ `CREDITS.md` ghi cách tạo). `Letter` (`src/bvda/BvdaPage.jsx`): thẻ `<audio>`, trạng thái `voice` idle/playing/blocked; đang phát thì chữ theo `currentTime/duration` qua `WORD_MARKS` (trọng số độ dài từ + dấu câu + cuối đoạn); bị chặn thì chạy 275 ms/từ và nút "Nghe giọng đọc". Vòng co chữ `--fit` đo lại khi nút giọng đọc hiện, và dừng sớm nếu co chữ không giảm phần tràn (tránh chữ 50% vô ích ở màn ngang). Test: `src/bvda/BvdaPage.test.jsx` (5 test). Đo 5 cỡ: nút nằm trong thẻ, không cuộn.
+

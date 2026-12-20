@@ -176,21 +176,42 @@ function QrCode({ url, onOpen }) {
   )
 }
 
-// Tốc độ viết: 275 ms mỗi từ (~218 từ/phút, nhanh hơn bản đầu 330 ms thêm 1,2 lần). Chữ được "viết" ra từng từ như nét bút, viết xong nghỉ một nhịp rồi tự chiếu video.
+// Tốc độ viết khi chưa có giọng đọc: 275 ms mỗi từ (~218 từ/phút). Chữ được "viết" ra từng từ như nét bút, viết xong nghỉ một nhịp rồi sang video.
 const WORD_MS = 275
 const PAUSE_MS = 2500
 const words = (t) => t.split(' ')
+// Giọng đọc thư (D-170): OpenAI TTS, tạo một lần, lưu tĩnh ở public/audio. Khi giọng đang phát, chữ chạy theo tiến độ giọng.
+const VOICE_SRC = '/audio/bvda-letter.mp3'
+const LETTER_PIECES = [
+  { key: 'g', tag: 'h1', cls: 'bvda-hand', text: BVDA_LETTER.greeting, id: 'bvda-greet' },
+  ...BVDA_LETTER.body.map((t, i) => ({ key: `b${i}`, tag: 'p', cls: 'bvda-body', text: t })),
+  { key: 'c', tag: 'p', cls: 'bvda-hand bvda-closing', text: BVDA_LETTER.closing },
+  { key: 's', tag: 'p', cls: 'bvda-hand bvda-sign', text: BVDA_LETTER.signature },
+]
+const LETTER_TOTAL = LETTER_PIECES.reduce((n, p) => n + words(p.text).length, 0)
+// Mốc [bắt đầu, kết thúc] (0..1) của từng từ trên trục thời gian giọng đọc: trọng số theo độ dài từ, thêm nhịp nghỉ ở dấu phẩy, dấu chấm và cuối đoạn
+const WORD_MARKS = (() => {
+  let acc = 0
+  const raw = []
+  LETTER_PIECES.forEach((p) => {
+    const ws = words(p.text)
+    ws.forEach((w, i) => {
+      const start = acc
+      acc += w.length + (/[,;]$/.test(w) ? 3 : /[.!?]$/.test(w) ? 6 : 0) + (i === ws.length - 1 ? 8 : 0)
+      raw.push([start, acc])
+    })
+  })
+  return raw.map(([a, b]) => [a / acc, b / acc])
+})()
 
 function Letter({ onNext, active }) {
-  const L = BVDA_LETTER
-  const pieces = [
-    { key: 'g', tag: 'h1', cls: 'bvda-hand', text: L.greeting, id: 'bvda-greet' },
-    ...L.body.map((t, i) => ({ key: `b${i}`, tag: 'p', cls: 'bvda-body', text: t })),
-    { key: 'c', tag: 'p', cls: 'bvda-hand bvda-closing', text: L.closing },
-    { key: 's', tag: 'p', cls: 'bvda-hand bvda-sign', text: L.signature },
-  ]
-  const total = pieces.reduce((n, p) => n + words(p.text).length, 0)
+  const pieces = LETTER_PIECES
+  const total = LETTER_TOTAL
   const [shown, setShown] = useState(0)
+  // Giọng đọc: thử tự phát khi thư hiện. Trình duyệt chặn (quét QR chưa chạm màn hình) thì chữ vẫn chạy như cũ và hiện nút "Nghe giọng đọc".
+  const audioRef = useRef(null)
+  const [voice, setVoice] = useState('idle') // idle: chưa biết · playing · blocked
+  const [muted, setMuted] = useState(false)
   // Tự co cỡ chữ cho vừa một màn hình: thư dài trên màn thấp thì giảm dần (tối thiểu 50%) đến khi không còn tràn khỏi thẻ
   const cardRef = useRef(null)
   useEffect(() => {
@@ -199,18 +220,102 @@ function Letter({ onNext, active }) {
     const fit = () => {
       let f = 1
       el.style.setProperty('--fit', '1')
-      while (el.scrollHeight > el.clientHeight + 1 && f > 0.5) {
+      let over = el.scrollHeight - el.clientHeight
+      let stuck = 0
+      while (over > 1 && f > 0.5) {
         f = Math.max(0.5, f - 0.03)
         el.style.setProperty('--fit', f.toFixed(2))
+        const next = el.scrollHeight - el.clientHeight
+        // Co chữ mà phần tràn không giảm (do thứ khác gây ra): dừng, giữ cỡ gốc, tránh chữ nhỏ vô ích
+        stuck = next >= over ? stuck + 1 : 0
+        if (stuck >= 3) {
+          el.style.setProperty('--fit', '1')
+          return
+        }
+        over = next
       }
     }
     fit()
     document.fonts?.ready?.then(fit)
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
+  }, [voice]) // đo lại khi nút giọng đọc xuất hiện, đổi chữ
+
+  // Trả về true nếu giọng đang phát thật (play() được chấp nhận và audio không còn ở trạng thái dừng)
+  const startVoice = useCallback(() => {
+    const a = audioRef.current
+    if (!a) return Promise.resolve(false)
+    a.currentTime = 0
+    return Promise.resolve(a.play()).then(() => !a.paused)
   }, [])
   useEffect(() => {
-    if (!active) return
+    const a = audioRef.current
+    if (!active || !a) return undefined
+    let alive = true
+    let decided = false
+    const decide = (v) => {
+      if (!alive || decided) return
+      decided = true
+      clearTimeout(timer)
+      setVoice(v)
+    }
+    // play() treo (tải tệp chậm) quá 3 giây: chạy chữ như thường, nút "Nghe giọng đọc"; giọng đến muộn thì dừng để không lệch chữ
+    const timer = setTimeout(() => {
+      if (!alive || decided) return
+      decided = true
+      a.pause()
+      setVoice('blocked')
+    }, 3000)
+    const fail = () => decide('blocked')
+    startVoice()
+      .then((ok) => {
+        if (decided && alive && ok && a.currentTime > 0) a.pause()
+        decide(ok ? 'playing' : 'blocked')
+      })
+      .catch(fail)
+    a.addEventListener('error', fail)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+      a.removeEventListener('error', fail)
+      a.pause()
+    }
+  }, [active, startVoice])
+  const toggleVoice = () => {
+    const a = audioRef.current
+    if (!a) return
+    if (voice === 'blocked') {
+      setShown(0)
+      startVoice()
+        .then((ok) => setVoice(ok ? 'playing' : 'blocked'))
+        .catch(() => setVoice('blocked'))
+      return
+    }
+    a.muted = !muted
+    setMuted(!muted)
+  }
+
+  useEffect(() => {
+    if (!active || voice === 'idle') return undefined
+    const a = audioRef.current
+    if (voice === 'playing' && a) {
+      // Chữ chạy theo tiến độ giọng đọc (mỗi khung hình đọc currentTime), hết giọng thì hiện đủ chữ
+      let raf = 0
+      const tick = () => {
+        const p = a.duration ? a.currentTime / a.duration : 0
+        let n = 0
+        while (n < total && p >= WORD_MARKS[n][0] + (WORD_MARKS[n][1] - WORD_MARKS[n][0]) * 0.3) n++
+        setShown((prev) => Math.max(prev, n))
+        if (!a.ended) raf = requestAnimationFrame(tick)
+      }
+      tick()
+      const end = () => setShown(total)
+      a.addEventListener('ended', end)
+      return () => {
+        cancelAnimationFrame(raf)
+        a.removeEventListener('ended', end)
+      }
+    }
     const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (quiet) {
       // Giảm chuyển động: hiện đủ chữ ngay, vẫn chờ đúng thời gian đọc
@@ -219,9 +324,9 @@ function Letter({ onNext, active }) {
     }
     const id = setInterval(() => setShown((n) => Math.min(n + 1, total)), WORD_MS)
     return () => clearInterval(id)
-  }, [total, onNext, active])
+  }, [total, onNext, active, voice])
   useEffect(() => {
-    if (!active || shown < total) return
+    if (!active || shown < total) return undefined
     const t = setTimeout(onNext, PAUSE_MS)
     return () => clearTimeout(t)
   }, [shown, total, onNext, active])
@@ -229,6 +334,7 @@ function Letter({ onNext, active }) {
   let at = 0
   return (
     <Paper ref={cardRef} className={`bvda-letter${active ? ' is-shown' : ' is-pending'}`} aria-labelledby="bvda-greet" style={{ '--bvda-word': `${WORD_MS}ms` }}>
+      <audio ref={audioRef} src={VOICE_SRC} preload="auto" />
       <span className="bvda-seal" aria-hidden="true" />
       <p className="bvda-eyebrow">Thư chào Hội đồng</p>
       <div className="bvda-arc-slot" />
@@ -244,6 +350,15 @@ function Letter({ onNext, active }) {
           })}
         </Tag>
       ))}
+      {voice !== 'idle' && (
+        <button type="button" className={`bvda-voice${voice === 'blocked' ? ' is-call' : ''}`} onClick={toggleVoice}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+            {voice === 'playing' && !muted ? <path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" /> : <path d="m16 9 5 6M21 9l-5 6" />}
+          </svg>
+          {voice === 'blocked' ? 'Nghe giọng đọc' : muted ? 'Bật tiếng' : 'Tắt tiếng'}
+        </button>
+      )}
       <button type="button" className="bvda-btn" onClick={onNext}>
         Xem video ngay
       </button>

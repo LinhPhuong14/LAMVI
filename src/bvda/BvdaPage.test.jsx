@@ -72,4 +72,53 @@ describe('/bvda', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bật tiếng' }))
     expect(video().muted).toBe(false)
   })
+
+  it('giọng đọc: tự phát được thì chữ chạy theo giọng, hết giọng đọc nghỉ rồi chiếu video; nút Tắt tiếng/Bật tiếng', async () => {
+    let t = 0
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function () {
+      this.dispatchEvent(new Event('play'))
+      return Promise.resolve()
+    })
+    vi.spyOn(HTMLMediaElement.prototype, 'paused', 'get').mockReturnValue(false)
+    vi.spyOn(HTMLMediaElement.prototype, 'duration', 'get').mockReturnValue(60)
+    vi.spyOn(HTMLMediaElement.prototype, 'currentTime', 'get').mockImplementation(() => t)
+    vi.spyOn(HTMLMediaElement.prototype, 'currentTime', 'set').mockImplementation((v) => {
+      t = v
+    })
+    renderAt('/bvda?xem=1')
+    await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
+    await wait(7700)
+    expect(document.querySelector('audio').getAttribute('src')).toBe('/audio/bvda-letter.mp3')
+    expect(on()).toBeLessThan(3)
+    t = 30
+    await wait(200)
+    expect(on()).toBeGreaterThan(all() * 0.35)
+    expect(on()).toBeLessThan(all() * 0.65)
+    const mute = screen.getByRole('button', { name: 'Tắt tiếng' })
+    fireEvent.click(mute)
+    expect(document.querySelector('audio').muted).toBe(true)
+    expect(screen.getByRole('button', { name: 'Bật tiếng' })).toBeTruthy()
+    t = 60
+    await act(async () => fireEvent.ended(document.querySelector('audio')))
+    await wait(200)
+    expect(on()).toBe(all())
+    await wait(2600)
+    expect(src()).toContain('lang-giay-do')
+  })
+
+  it('giọng đọc bị chặn: chữ vẫn chạy 275 ms mỗi từ và có nút Nghe giọng đọc, bấm thì phát lại từ đầu', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.reject(new Error('NotAllowed')))
+    renderAt('/bvda?xem=1')
+    await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
+    await wait(7700)
+    await wait(275 * 5)
+    expect(on()).toBeGreaterThan(2)
+    const call = screen.getByRole('button', { name: 'Nghe giọng đọc' })
+    play.mockImplementation(() => Promise.resolve())
+    vi.spyOn(HTMLMediaElement.prototype, 'paused', 'get').mockReturnValue(false)
+    fireEvent.click(call)
+    await wait(50)
+    expect(screen.getByRole('button', { name: 'Tắt tiếng' })).toBeTruthy()
+  })
 })
+
