@@ -388,3 +388,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-21 — D-171: giọng đọc /bvda đổi sang bản ghi giọng người thật (tin nhắn thoại), mốc chữ đo lại ở `src/bvda/voiceMarks.js`.
 - 2026-12-21 — D-172: /bvda tự bật tiếng cho giọng đọc và video; bị trình duyệt chặn thì chạm lần đầu để bật.
 - 2026-12-21 — D-173: /bvda chỉ chiếu video câu chuyện LAMVI (ba bản 1080/720/360).
+- 2026-12-21 — D-174: màn bật đèn /bvda chạy đủ kể cả giảm chuyển động.
