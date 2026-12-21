@@ -1029,3 +1029,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-21: D-175 — đổi tên thư /bvda thành "Tâm Tình của LAMVI".
 - 2026-12-21: D-176 — bỏ màn kết /bvda; video xong thì dừng ở khung cuối.
 - 2026-12-21: D-177 — tối ưu animation /bvda cho Windows (đèn Tứ Linh crossfade 2 lớp, will-change, bỏ multiply); chưa đo trên Windows thật.
+- 2026-12-21: D-178 — đợt 2 tối ưu đèn bay /bvda: bỏ drop-shadow từng đèn (quầng gradient tĩnh), đốm sáng 30→16 không box-shadow.
