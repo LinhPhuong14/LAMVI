@@ -393,3 +393,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-21 — D-176: bỏ thẻ kết /bvda.
 - 2026-12-21 — D-177: tối ưu animation /bvda (chờ người dùng thử trên Windows).
 - 2026-12-21 — D-178: đợt 2 tối ưu đèn bay /bvda (chờ thử lại trên Windows).
+- 2026-12-21 — D-179: video dự phòng đèn bay /bvda đã dựng, chưa nối vào trang.
