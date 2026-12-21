@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CRAFT_FILMS } from '../data/craftFilms.js'
 import { pickFilmSrcHd } from '../lib/filmSrc.js'
@@ -99,13 +99,16 @@ function LampStage() {
       </div>
       <div className="bvda-stage-lamps">
         {STAGE_LAMPS.map((l) => (
-          <img
-            key={l.slug}
-            className={`bvda-sl${l.depth === 0 ? ' is-lead' : ''}`}
-            src={`/images/lamps/${l.slug}-cutout.webp`}
-            alt=""
-            style={{ '--kx': l.kx, '--ky': l.ky, '--d': `${2.6 + l.depth * 0.14}s` }}
-          />
+          <Fragment key={l.slug}>
+            {/* Tứ Linh: lớp "tắt" (tối) nằm dưới, lớp "sáng" hiện dần phía trên; chỉ đổi opacity nên chạy trên GPU, không vẽ lại filter mỗi khung (D-177) */}
+            {l.depth === 0 && <img className="bvda-sl is-dim" src={`/images/lamps/${l.slug}-cutout.webp`} alt="" />}
+            <img
+              className={`bvda-sl${l.depth === 0 ? ' is-lead' : ''}`}
+              src={`/images/lamps/${l.slug}-cutout.webp`}
+              alt=""
+              style={{ '--kx': l.kx, '--ky': l.ky, '--d': `${2.6 + l.depth * 0.14}s` }}
+            />
+          </Fragment>
         ))}
       </div>
     </div>
