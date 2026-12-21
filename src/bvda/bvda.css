@@ -460,8 +460,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
+  opacity: 0.32;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.4 0 0 0 0 0.24 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 @media (max-height: 520px) {  }
@@ -474,7 +473,7 @@
 
 /* ===== Chuỗi đèn khi quét QR ===== */
 .bvda-stage { position: fixed; inset: 0; z-index: 4; pointer-events: none; --h: 200px; --cy: 46%; --fx: 0px; --fy: -30svh; --fs: 0.25; }
-.bvda-stage-lamps { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; transform-origin: 0 0; animation: bvda-shrink 1.5s 6s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.bvda-stage-lamps { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; transform-origin: 0 0; will-change: transform; animation: bvda-shrink 1.5s 6s cubic-bezier(0.65, 0, 0.25, 1) both; }
 .bvda-sl {
   position: absolute;
   height: var(--h);
@@ -487,16 +486,17 @@
   filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 55%));
   animation: bvda-sl-move 3.3s var(--d) cubic-bezier(0.45, 0, 0.2, 1) both;
 }
-.bvda-sl.is-lead {
-  z-index: 2;
-  animation: bvda-sl-light 2.4s 0.1s ease-in-out both;
+/* Tứ Linh: hiện trong bóng tối (tắt), rồi tự bật sáng. Hai lớp ảnh chồng nhau, chỉ đổi opacity (không animate filter) */
+.bvda-sl.is-dim { z-index: 2; filter: brightness(0.22) saturate(0.6); animation: bvda-sl-dim 2.4s 0.1s ease-in-out both; }
+.bvda-sl.is-lead { z-index: 3; animation: bvda-sl-lit 2.4s 0.1s ease-in-out both; }
+@keyframes bvda-sl-dim {
+  0% { opacity: 0; }
+  26% { opacity: 1; }
+  100% { opacity: 1; }
 }
-/* Tứ Linh: hiện trong bóng tối (tắt), rồi tự bật sáng */
-@keyframes bvda-sl-light {
-  0% { opacity: 0; filter: brightness(0.22) saturate(0.6) drop-shadow(0 0 0 rgb(255 190 110 / 0%)); }
-  26% { opacity: 1; filter: brightness(0.22) saturate(0.6) drop-shadow(0 0 0 rgb(255 190 110 / 0%)); }
-  44% { filter: brightness(0.5) saturate(0.8) drop-shadow(0 0 10px rgb(255 190 110 / 25%)); }
-  100% { opacity: 1; filter: brightness(1) saturate(1) drop-shadow(0 0 calc(var(--h) * 0.18) rgb(255 190 110 / 70%)); }
+@keyframes bvda-sl-lit {
+  0%, 26% { opacity: 0; }
+  100% { opacity: 1; }
 }
 /* Bốn bộ đèn ló ra từ sau Tứ Linh → dàn sang hai bên → lên cung parabol */
 @keyframes bvda-sl-move {
@@ -513,7 +513,7 @@
 .bvda-stage-lamps .bvda-sl:not(.is-lead) { animation-fill-mode: both; }
 /* Sau khi thu nhỏ: các đèn giữ vị trí cung và sáng hết */
 .bvda-stage-lamps { animation-fill-mode: both; }
-.bvda-sl:not(.is-lead) { filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 60%)); }
+.bvda-sl:not(.is-lead):not(.is-dim) { filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 60%)); }
 
 /* Đốm sáng bay quanh Tứ Linh: nổi lên mượt (ease dài) và lắc ngang chậm */
 .bvda-sparks { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; }

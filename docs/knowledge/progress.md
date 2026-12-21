@@ -391,3 +391,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-21 — D-174: màn bật đèn /bvda chạy đủ kể cả giảm chuyển động.
 - 2026-12-21 — D-175: tên thư /bvda = "Tâm Tình của LAMVI".
 - 2026-12-21 — D-176: bỏ thẻ kết /bvda.
+- 2026-12-21 — D-177: tối ưu animation /bvda (chờ người dùng thử trên Windows).
