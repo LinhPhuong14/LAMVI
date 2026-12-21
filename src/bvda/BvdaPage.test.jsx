@@ -24,7 +24,7 @@ const all = () => document.querySelectorAll('.bvda-w').length
 describe('/bvda', () => {
   it('hiện QR; bấm vào QR thì đèn bay trước, thư hiện sau (không chồng nhau)', async () => {
     renderAt('/bvda')
-    expect(await screen.findByRole('heading', { name: 'Thư chào Hội đồng' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Tâm Tình của LAMVI' })).toBeTruthy()
     expect((await screen.findByAltText(/Mã QR/)).getAttribute('src')).toMatch(/^data:image\/png/)
     fireEvent.click(screen.getByRole('button', { name: /Mở thư/ }))
     // Chuỗi đèn chạy trước: 5 bộ đèn (Tứ Linh ở giữa), lá thư đã dựng nhưng ẩn (opacity 0), chưa viết chữ

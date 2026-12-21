@@ -168,8 +168,8 @@ function QrCode({ url, onOpen }) {
     }
   }, [url])
   return (
-    <button type="button" className="bvda-qr" onClick={onOpen} aria-label="Mở thư chào Hội đồng">
-      {png ? <img src={png} alt="Mã QR mở thư chào Hội đồng" width="260" height="260" /> : <span className="bvda-qr-wait" aria-hidden="true" />}
+    <button type="button" className="bvda-qr" onClick={onOpen} aria-label="Mở thư Tâm Tình của LAMVI">
+      {png ? <img src={png} alt="Mã QR mở thư Tâm Tình của LAMVI" width="260" height="260" /> : <span className="bvda-qr-wait" aria-hidden="true" />}
     </button>
   )
 }
@@ -339,7 +339,7 @@ function Letter({ onNext, active }) {
     <Paper ref={cardRef} className={`bvda-letter${active ? ' is-shown' : ' is-pending'}`} aria-labelledby="bvda-greet" style={{ '--bvda-word': `${WORD_MS}ms` }}>
       <audio ref={audioRef} src={VOICE_SRC} preload="auto" />
       <span className="bvda-seal" aria-hidden="true" />
-      <p className="bvda-eyebrow">Thư chào Hội đồng</p>
+      <p className="bvda-eyebrow">Tâm Tình của LAMVI</p>
       <div className="bvda-arc-slot" />
       {pieces.map(({ key, tag: Tag, cls, text, id }) => (
         <Tag key={key} id={id} className={cls}>
@@ -483,7 +483,7 @@ export default function BvdaPage() {
     return () => clearTimeout(id)
   }, [step])
   useEffect(() => {
-    document.title = 'LAMVI · Thư chào Hội đồng'
+    document.title = 'LAMVI · Tâm Tình của LAMVI'
   }, [])
 
   return (
@@ -512,7 +512,7 @@ export default function BvdaPage() {
           <img className="bvda-sticker bvda-sticker-tl" src="/images/bvda/sticker-trau.webp" alt="" width="321" height="450" decoding="async" aria-hidden="true" />
           <img className="bvda-sticker bvda-sticker-br" src="/images/bvda/sticker-ga.webp" alt="" width="322" height="450" decoding="async" aria-hidden="true" />
           <p className="bvda-eyebrow">Quét để mở thư</p>
-          <h1 className="bvda-title">Thư chào Hội đồng</h1>
+          <h1 className="bvda-title">Tâm Tình của LAMVI</h1>
           <Lotus />
           {origin && <QrCode url={`${origin}/bvda?xem=1`} onOpen={open} />}
           <p className="bvda-body">Dùng camera điện thoại quét mã. Hoặc bấm vào mã để mở ngay trên màn hình này.</p>
