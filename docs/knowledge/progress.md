@@ -386,3 +386,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 `public/audio/bvda-letter.mp3` (+ `CREDITS.md` ghi cách tạo). `Letter` (`src/bvda/BvdaPage.jsx`): thẻ `<audio>`, trạng thái `voice` idle/playing/blocked; đang phát thì chữ theo `currentTime/duration` qua `WORD_MARKS` (trọng số độ dài từ + dấu câu + cuối đoạn); bị chặn thì chạy 275 ms/từ và nút "Nghe giọng đọc". Vòng co chữ `--fit` đo lại khi nút giọng đọc hiện, và dừng sớm nếu co chữ không giảm phần tràn (tránh chữ 50% vô ích ở màn ngang). Test: `src/bvda/BvdaPage.test.jsx` (5 test). Đo 5 cỡ: nút nằm trong thẻ, không cuộn.
 
 - 2026-12-21 — D-171: giọng đọc /bvda đổi sang bản ghi giọng người thật (tin nhắn thoại), mốc chữ đo lại ở `src/bvda/voiceMarks.js`.
+- 2026-12-21 — D-172: /bvda tự bật tiếng cho giọng đọc và video; bị trình duyệt chặn thì chạm lần đầu để bật.
