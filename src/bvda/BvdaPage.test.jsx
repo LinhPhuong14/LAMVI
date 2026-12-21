@@ -28,7 +28,8 @@ describe('/bvda', () => {
     expect((await screen.findByAltText(/Mã QR/)).getAttribute('src')).toMatch(/^data:image\/png/)
     fireEvent.click(screen.getByRole('button', { name: /Mở thư/ }))
     // Chuỗi đèn chạy trước: 5 bộ đèn (Tứ Linh ở giữa), lá thư đã dựng nhưng ẩn (opacity 0), chưa viết chữ
-    expect(document.querySelectorAll('.bvda-sl').length).toBe(5)
+    expect(document.querySelectorAll('.bvda-sl:not(.is-dim)').length).toBe(5)
+    expect(document.querySelectorAll('.bvda-sl.is-dim').length).toBe(1) // lớp "tắt" của Tứ Linh (D-177)
     expect(document.querySelector('.bvda-sl.is-lead').getAttribute('src')).toContain('tu-linh')
     expect(document.querySelector('.bvda-letter').classList.contains('is-pending')).toBe(true)
     await wait(3000)
