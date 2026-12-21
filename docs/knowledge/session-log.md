@@ -1022,3 +1022,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 
 
 - 2026-12-21: thay giọng đọc /bvda bằng tệp người dùng gửi (D-171); căn mốc từng từ bằng whisper-1 word timestamps + difflib, lưu `voiceMarks.js`.
+- 2026-12-21: fix /bvda — thêm khoảng cách giữa hàng đèn và dòng chào (margin-top dòng chào theo chiều cao màn).

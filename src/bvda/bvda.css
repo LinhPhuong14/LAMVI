@@ -78,6 +78,7 @@
   text-align: center;
 }
 .bvda-letter .bvda-hand:first-of-type {
+  margin-top: clamp(14px, 4svh, 36px);
   margin-bottom: 4px;
 }
 .bvda-closing {
