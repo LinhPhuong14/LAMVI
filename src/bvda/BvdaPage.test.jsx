@@ -54,7 +54,9 @@ describe('/bvda', () => {
     expect(video()).not.toBeNull()
     expect(src()).toContain('cau-chuyen')
     await act(async () => fireEvent.ended(video()))
-    expect(screen.getByRole('button', { name: 'Xem lại video' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Xem lại video' })).toBeNull()
+    expect(screen.queryByText(/Xin cảm ơn Hội đồng/)).toBeNull()
+    expect(video()).not.toBeNull()
   })
 
   it('"Xem video ngay" bỏ qua chạy chữ; tự phát bị chặn tiếng thì phát tắt tiếng + nút Bật tiếng', async () => {

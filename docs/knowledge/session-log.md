@@ -1027,3 +1027,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-21: D-173 — /bvda chiếu 1 video câu chuyện (1080/720/360 + poster) thay hai video cũ; slug `cau-chuyen` (không chứa 'lamvi' vì test thương hiệu).
 - 2026-12-21: D-174 — /bvda luôn chạy màn bật đèn dù prefers-reduced-motion (lỗi Cốc Cốc vào thư luôn).
 - 2026-12-21: D-175 — đổi tên thư /bvda thành "Tâm Tình của LAMVI".
+- 2026-12-21: D-176 — bỏ màn kết /bvda; video xong thì dừng ở khung cuối.

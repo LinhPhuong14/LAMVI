@@ -370,7 +370,7 @@ function Letter({ onNext, active }) {
 }
 
 // Một thẻ <video> duy nhất, đổi src khi hết phim → phát liền (iPhone không đòi bấm lại)
-function Films({ onDone }) {
+function Films() {
   const ref = useRef(null)
   const [index, setIndex] = useState(0)
   const [blocked, setBlocked] = useState(false)
@@ -426,7 +426,10 @@ function Films({ onDone }) {
     }
   }, [muted])
 
-  const ended = () => (index + 1 < BVDA_FILMS.length ? setIndex(index + 1) : onDone())
+  // Hết phim cuối thì dừng ở khung cuối, người xem tự bấm phát lại bằng thanh điều khiển (D-176)
+  const ended = () => {
+    if (index + 1 < BVDA_FILMS.length) setIndex(index + 1)
+  }
   return (
     <section className="bvda-films" aria-label="Video giới thiệu">
       <p className="bvda-eyebrow">
@@ -501,7 +504,7 @@ export default function BvdaPage() {
         <span className="bvda-logo" role="img" aria-label="LAMVI" />
       </header>
       {step === 'letter' && <LampStage />}
-      {(step === 'qr' || step === 'end') && (
+      {step === 'qr' && (
         <>
           <Lamp slug="tu-linh" side="l" />
           <Lamp slug="thu-hoach" side="r" />
@@ -519,17 +522,7 @@ export default function BvdaPage() {
         </Paper>
       )}
       {step === 'letter' && <Letter onNext={toFilms} active={ready} />}
-      {step === 'films' && <Films onDone={() => setStep('end')} />}
-      {step === 'end' && (
-        <Paper className="bvda-end">
-          <h1 className="bvda-hand">Xin cảm ơn Hội đồng</h1>
-          <Lotus />
-          <p className="bvda-body">Hai video đã chiếu xong.</p>
-          <button type="button" className="bvda-btn" onClick={() => setStep('films')}>
-            Xem lại video
-          </button>
-        </Paper>
-      )}
+      {step === 'films' && <Films />}
     </main>
   )
 }
