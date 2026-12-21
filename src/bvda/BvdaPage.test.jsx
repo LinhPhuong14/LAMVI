@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// /bvda: QR → chuỗi đèn (Tứ Linh bật, 4 bộ dàn ra, cung parabol, thu vào thư) → thư hiện, chạy chữ theo tốc độ viết → tự chiếu video giấy dó rồi Đông Hồ
+// /bvda: QR → chuỗi đèn (Tứ Linh bật, 4 bộ dàn ra, cung parabol, thu vào thư) → thư hiện, chạy chữ theo tốc độ viết → tự chiếu video video câu chuyện LAMVI
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { mockApi, renderAt } from '../test/renderApp.jsx'
@@ -37,7 +37,7 @@ describe('/bvda', () => {
     expect(document.querySelector('.bvda-letter').classList.contains('is-shown')).toBe(true)
   })
 
-  it('chữ chạy từng từ theo tốc độ viết, đọc xong tự chiếu giấy dó rồi Đông Hồ', async () => {
+  it('chữ chạy từng từ theo tốc độ viết, đọc xong tự chiếu video câu chuyện LAMVI', async () => {
     renderAt('/bvda?xem=1')
     await waitFor(() => expect(document.querySelector('.bvda-letter')).not.toBeNull())
     await wait(7700)
@@ -52,9 +52,7 @@ describe('/bvda', () => {
     expect(video()).toBeNull()
     await wait(2600)
     expect(video()).not.toBeNull()
-    expect(src()).toContain('lang-giay-do')
-    await act(async () => fireEvent.ended(video()))
-    expect(src()).toContain('tranh-dong-ho')
+    expect(src()).toContain('cau-chuyen')
     await act(async () => fireEvent.ended(video()))
     expect(screen.getByRole('button', { name: 'Xem lại video' })).toBeTruthy()
   })
@@ -103,7 +101,7 @@ describe('/bvda', () => {
     await wait(200)
     expect(on()).toBe(all())
     await wait(2600)
-    expect(src()).toContain('lang-giay-do')
+    expect(src()).toContain('cau-chuyen')
   })
 
   it('giọng đọc bị chặn: chữ vẫn chạy 275 ms mỗi từ và có nút Nghe giọng đọc, bấm thì phát lại từ đầu', async () => {

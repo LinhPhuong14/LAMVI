@@ -1024,3 +1024,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-21: thay giọng đọc /bvda bằng tệp người dùng gửi (D-171); căn mốc từng từ bằng whisper-1 word timestamps + difflib, lưu `voiceMarks.js`.
 - 2026-12-21: fix /bvda — thêm khoảng cách giữa hàng đèn và dòng chào (margin-top dòng chào theo chiều cao màn).
 - 2026-12-21: D-172 — /bvda tự bật tiếng; bị chặn thì chạm bất kỳ đâu để bật.
+- 2026-12-21: D-173 — /bvda chiếu 1 video câu chuyện (1080/720/360 + poster) thay hai video cũ; slug `cau-chuyen` (không chứa 'lamvi' vì test thương hiệu).

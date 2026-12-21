@@ -24,11 +24,8 @@ const BVDA_LETTER = {
   signature: 'LAMVI.',
 }
 
-// Hai video chiếu theo thứ tự: làng nghề giấy dó trước, tranh Đông Hồ liền sau
-const BVDA_FILMS = [
-  { key: 'giay-do', film: CRAFT_FILMS.paper, title: 'Làng nghề giấy dó' },
-  { key: 'dong-ho', film: CRAFT_FILMS.dongho, title: 'Tranh Đông Hồ' },
-]
+// Một video duy nhất (D-173). Hai video cũ (giấy dó, Đông Hồ) vẫn còn trong CRAFT_FILMS/public/videos để dùng lại; thêm phần tử vào mảng này là chiếu liền nhau
+const BVDA_FILMS = [{ key: 'story', film: CRAFT_FILMS.story, title: 'Câu chuyện LAMVI' }]
 
 const subscribe = () => () => {}
 
@@ -433,7 +430,8 @@ function Films({ onDone }) {
   return (
     <section className="bvda-films" aria-label="Video giới thiệu">
       <p className="bvda-eyebrow">
-        Phần {index + 1}/{BVDA_FILMS.length} · {item.title}
+        {BVDA_FILMS.length > 1 ? `Phần ${index + 1}/${BVDA_FILMS.length} · ` : ''}
+        {item.title}
       </p>
       <div className="bvda-frame">
         <i className="bvda-fc is-tl" aria-hidden="true" />
@@ -457,7 +455,7 @@ function Films({ onDone }) {
         </button>
       )}
       {blocked && <p className="bvda-note">Trình duyệt chưa tự phát được. Bấm nút phát trên video để tiếp tục.</p>}
-      <ol className="bvda-steps" aria-hidden="true">
+      <ol className="bvda-steps" aria-hidden="true" hidden={BVDA_FILMS.length < 2}>
         {BVDA_FILMS.map((f, i) => (
           <li key={f.key} className={i < index ? 'is-done' : i === index ? 'is-now' : ''} />
         ))}
