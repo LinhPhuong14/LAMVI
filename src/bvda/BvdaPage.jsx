@@ -57,7 +57,7 @@ const SPARKS = Array.from({ length: 30 }, (_, i) => ({
   delay: 1.5 + ((i * 0.19) % 3.6),
   dur: 3.8 + (i % 5) * 0.55,
 }))
-const stillMotion = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+// Màn bật đèn luôn chạy đủ, kể cả khi hệ điều hành bật "giảm chuyển động" (D-174): Cốc Cốc/Windows tắt hiệu ứng thì trước đây nhảy thẳng vào thư
 
 function LampStage() {
   const ref = useRef(null)
@@ -89,7 +89,7 @@ function LampStage() {
     }
   }, [])
   return (
-    <div ref={ref} className={`bvda-stage${stillMotion() ? ' is-still' : ''}`} aria-hidden="true">
+    <div ref={ref} className="bvda-stage" aria-hidden="true">
       <div className="bvda-sparks">
         {SPARKS.map((k, i) => (
           <i key={i} style={{ '--x': k.x, '--y': k.y, '--rise': k.rise, '--sway': k.sway, width: k.size, height: k.size, animationDelay: `${k.delay}s`, animationDuration: `${k.dur}s` }}>
@@ -479,7 +479,7 @@ export default function BvdaPage() {
   const toFilms = useCallback(() => setStep('films'), [])
   useEffect(() => {
     if (step !== 'letter') return
-    const id = setTimeout(() => setReady(true), stillMotion() ? 0 : STAGE_MS)
+    const id = setTimeout(() => setReady(true), STAGE_MS)
     return () => clearTimeout(id)
   }, [step])
   useEffect(() => {
