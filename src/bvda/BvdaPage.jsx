@@ -48,7 +48,7 @@ const LAMP_SLUGS = ['tu-linh', 'thu-hoach', 'phuc-loc-song-toan', 'tam-duong-kha
 const STAGE_LAMPS = arcLayout(LAMP_SLUGS).map(({ slug, t, depth }) => ({ slug, kx: +(t * 1.1).toFixed(3), ky: +(t * t * 0.3).toFixed(3), depth }))
 const ARC_W = 2.62 // bề ngang cụm đèn (× h) và bề cao (× h), dùng tính tỉ lệ thu nhỏ
 const ARC_H = 1.3
-const SPARKS = Array.from({ length: 30 }, (_, i) => ({
+const SPARKS = Array.from({ length: 16 }, (_, i) => ({
   x: ((((i * 37) % 100) - 50) / 50) * 1.35,
   y: 0.35 + ((i * 13) % 10) / 10 * 0.35,
   rise: 1.3 + (i % 6) * 0.28,
@@ -98,6 +98,7 @@ function LampStage() {
         ))}
       </div>
       <div className="bvda-stage-lamps">
+        <i className="bvda-halo" />
         {STAGE_LAMPS.map((l) => (
           <Fragment key={l.slug}>
             {/* Tứ Linh: lớp "tắt" (tối) nằm dưới, lớp "sáng" hiện dần phía trên; chỉ đổi opacity nên chạy trên GPU, không vẽ lại filter mỗi khung (D-177) */}

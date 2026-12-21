@@ -262,7 +262,6 @@
   border-radius: 50%;
   background: radial-gradient(circle, #ffe2ad, rgb(255 190 110 / 0%) 70%);
   opacity: 0;
-  will-change: transform, opacity, translate;
   animation: bvda-mote 12s cubic-bezier(0.3, 0.1, 0.6, 0.9) infinite, bvda-sway 5.5s ease-in-out infinite alternate;
 }
 @keyframes bvda-float {
@@ -482,10 +481,21 @@
   top: calc(var(--h) * -0.5);
   z-index: 1;
   opacity: 0;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 55%));
   animation: bvda-sl-move 3.3s var(--d) cubic-bezier(0.45, 0, 0.2, 1) both;
 }
+/* Quầng sáng ấm sau cụm đèn: một lớp gradient tĩnh, chỉ đổi opacity, thay cho drop-shadow từng đèn (nặng trên Windows, D-178) */
+.bvda-halo {
+  position: absolute;
+  left: calc(var(--h) * -1.75);
+  top: calc(var(--h) * -0.95);
+  width: calc(var(--h) * 3.5);
+  height: calc(var(--h) * 1.9);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 196 120 / 55%), rgb(255 190 110 / 22%) 55%, rgb(255 190 110 / 0%) 100%);
+  opacity: 0;
+  animation: bvda-halo 3.4s 0.9s ease-in-out both;
+}
+@keyframes bvda-halo { to { opacity: 1; } }
 /* Tứ Linh: hiện trong bóng tối (tắt), rồi tự bật sáng. Hai lớp ảnh chồng nhau, chỉ đổi opacity (không animate filter) */
 .bvda-sl.is-dim { z-index: 2; filter: brightness(0.22) saturate(0.6); animation: bvda-sl-dim 2.4s 0.1s ease-in-out both; }
 .bvda-sl.is-lead { z-index: 3; animation: bvda-sl-lit 2.4s 0.1s ease-in-out both; }
@@ -513,7 +523,6 @@
 .bvda-stage-lamps .bvda-sl:not(.is-lead) { animation-fill-mode: both; }
 /* Sau khi thu nhỏ: các đèn giữ vị trí cung và sáng hết */
 .bvda-stage-lamps { animation-fill-mode: both; }
-.bvda-sl:not(.is-lead):not(.is-dim) { filter: drop-shadow(0 0 calc(var(--h) * 0.14) rgb(255 190 110 / 60%)); }
 
 /* Đốm sáng bay quanh Tứ Linh: nổi lên mượt (ease dài) và lắc ngang chậm */
 .bvda-sparks { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; }
@@ -524,8 +533,6 @@
   border-radius: 50%;
   opacity: 0;
   background: radial-gradient(circle, #fff1c8 0%, #ffcf86 40%, rgb(255 190 110 / 0%) 72%);
-  box-shadow: 0 0 8px 2px rgb(255 190 110 / 45%);
-  will-change: transform, opacity;
   animation: bvda-spark cubic-bezier(0.22, 0.6, 0.35, 1) both;
 }
 .bvda-sparks i b { position: absolute; inset: 0; animation: bvda-spark-sway ease-in-out infinite alternate; }
@@ -556,8 +563,6 @@
 @media (max-height: 520px) {  }
 @media (prefers-reduced-motion: reduce) {  }
 /* Đốm sáng to hơn một chút */
-.bvda-motes i { box-shadow: 0 0 10px 3px rgb(255 190 110 / 40%); }
-.bvda-sparks i { box-shadow: 0 0 14px 4px rgb(255 190 110 / 55%); }
 
 /* ===== Tối giản: hai vệt khói cuộn thật, nét kép mảnh, không dòng kẻ ===== */
 .bvda-cloud { display: none; }
