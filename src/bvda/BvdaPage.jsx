@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { useSearchParams } from 'react-router-dom'
 import { CRAFT_FILMS } from '../data/craftFilms.js'
 import { pickFilmSrcHd } from '../lib/filmSrc.js'
+import { VOICE_MARKS } from './voiceMarks.js'
 import { arcLayout } from '../letter-web/themes.js'
 import '@fontsource-variable/fraunces'
 import '@fontsource/dancing-script/latin-700.css'
@@ -189,20 +190,8 @@ const LETTER_PIECES = [
   { key: 's', tag: 'p', cls: 'bvda-hand bvda-sign', text: BVDA_LETTER.signature },
 ]
 const LETTER_TOTAL = LETTER_PIECES.reduce((n, p) => n + words(p.text).length, 0)
-// Mốc [bắt đầu, kết thúc] (0..1) của từng từ trên trục thời gian giọng đọc: trọng số theo độ dài từ, thêm nhịp nghỉ ở dấu phẩy, dấu chấm và cuối đoạn
-const WORD_MARKS = (() => {
-  let acc = 0
-  const raw = []
-  LETTER_PIECES.forEach((p) => {
-    const ws = words(p.text)
-    ws.forEach((w, i) => {
-      const start = acc
-      acc += w.length + (/[,;]$/.test(w) ? 3 : /[.!?]$/.test(w) ? 6 : 0) + (i === ws.length - 1 ? 8 : 0)
-      raw.push([start, acc])
-    })
-  })
-  return raw.map(([a, b]) => [a / acc, b / acc])
-})()
+// Mốc từng từ theo giọng đọc thật (D-171); lệch số từ so với thư thì quay về nhịp thường
+const WORD_MARKS = VOICE_MARKS
 
 function Letter({ onNext, active }) {
   const pieces = LETTER_PIECES

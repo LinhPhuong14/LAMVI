@@ -1020,3 +1020,5 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-19 (`feat/bvda-letter-v2`): thay nội dung thư /bvda bằng bản tri ân mới (D-169); thư dài làm nút tràn khỏi màn điện thoại nên thêm tự co cỡ chữ (`--fit`); QR thêm dấu hiệu bấm được. Giọng đọc OpenAI (cedar, B4) làm cho thư cũ, cần đọc lại theo thư mới.
 - 2026-12-20 (`feat/bvda-voice`): chọn giọng G3 → S2 (shimmer, ấm ngọt), tích hợp vào /bvda (D-170): tệp mp3 tĩnh, chữ chạy theo giọng, nút giọng đọc. Lỗi tìm thấy khi đo: nút video đè viền thẻ vì vòng co chữ chỉ đo trước khi nút giọng đọc hiện; ở màn ngang dư 6px do căn baseline làm co chữ về 50% → sửa căn giữa + chốt dừng. Đã thử đủ 5 giọng nữ OpenAI; marin, coral, sage đọc sai nhiều chữ trên thư mới.
 
+
+- 2026-12-21: thay giọng đọc /bvda bằng tệp người dùng gửi (D-171); căn mốc từng từ bằng whisper-1 word timestamps + difflib, lưu `voiceMarks.js`.
