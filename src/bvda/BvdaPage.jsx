@@ -270,14 +270,31 @@ function Letter({ onNext, active }) {
       a.pause()
     }
   }, [active, startVoice])
+  const restartVoice = useCallback(() => {
+    setShown(0)
+    startVoice()
+      .then((ok) => setVoice(ok ? 'playing' : 'blocked'))
+      .catch(() => setVoice('blocked'))
+  }, [startVoice])
+  // Trình duyệt chặn tự phát tiếng khi chưa có thao tác: chạm vào bất kỳ đâu lần đầu là bật tiếng, đọc từ đầu (D-172)
+  useEffect(() => {
+    if (!active || voice !== 'blocked') return undefined
+    const go = (e) => {
+      if (e.target?.closest?.('.bvda-voice, .bvda-letter .bvda-btn')) return
+      restartVoice()
+    }
+    window.addEventListener('pointerdown', go, { once: true })
+    window.addEventListener('keydown', go, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', go)
+      window.removeEventListener('keydown', go)
+    }
+  }, [active, voice, restartVoice])
   const toggleVoice = () => {
     const a = audioRef.current
     if (!a) return
     if (voice === 'blocked') {
-      setShown(0)
-      startVoice()
-        .then((ok) => setVoice(ok ? 'playing' : 'blocked'))
-        .catch(() => setVoice('blocked'))
+      restartVoice()
       return
     }
     a.muted = !muted
@@ -396,6 +413,21 @@ function Films({ onDone }) {
           .catch(() => setBlocked(true))
       })
   }, [index])
+
+  // Phim đang tắt tiếng vì chưa có thao tác: chạm vào bất kỳ đâu lần đầu là bật tiếng (D-172)
+  useEffect(() => {
+    if (!muted) return undefined
+    const on = () => {
+      if (ref.current) ref.current.muted = false
+      setMuted(false)
+    }
+    window.addEventListener('pointerdown', on, { once: true })
+    window.addEventListener('keydown', on, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', on)
+      window.removeEventListener('keydown', on)
+    }
+  }, [muted])
 
   const ended = () => (index + 1 < BVDA_FILMS.length ? setIndex(index + 1) : onDone())
   return (
