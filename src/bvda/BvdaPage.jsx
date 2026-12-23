@@ -471,13 +471,56 @@ function Films() {
   )
 }
 
+// Màn đầu /bvda (D-180): lời mời ổn định chỗ ngồi trước buổi bảo vệ. Bấm vào thẻ (hoặc Enter/Space) để sang trang QR.
+const INTRO_RULES = [
+  { icon: '🗣️', text: 'Please maintain silence' },
+  { icon: '🔕', text: 'Please turn off mobile phones and personal device notifications' },
+  { icon: '🚭', text: 'No smoking during the thesis defense' },
+  { icon: '📷', text: 'Photos are welcome to capture the moment' },
+]
+function Intro({ onNext }) {
+  return (
+    <div className="bvda-intro">
+      <img className="bvda-intro-logos" src="/images/bvda/logo-doi-tac.webp" alt="FPT University, LAMVI" width="328" height="82" decoding="async" />
+      <div
+        className="bvda-intro-card"
+        role="button"
+        tabIndex={0}
+        aria-label="Continue"
+        onClick={onNext}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onNext()
+          }
+        }}
+      >
+        <h1 className="bvda-intro-title">We respectfully invite professors and everyone to take their seats</h1>
+        <ul className="bvda-intro-rules">
+          {INTRO_RULES.map((r) => (
+            <li key={r.text}>
+              <span aria-hidden="true">{r.icon}</span>
+              {r.text}
+            </li>
+          ))}
+        </ul>
+        <p className="bvda-intro-note">The thesis defense will begin shortly. Thank you!</p>
+        <span className="bvda-intro-mascot" aria-hidden="true">
+          <img src="/images/may/welcome.webp" alt="" width="560" height="516" decoding="async" />
+          <img src="/images/lamps/tu-linh-cutout.webp" alt="" width="120" height="286" decoding="async" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
 export default function BvdaPage() {
   const [params, setParams] = useSearchParams()
   const origin = useSyncExternalStore(subscribe, () => window.location.origin, () => '')
   // ?xem=1 là đường dẫn trong mã QR: người quét vào thẳng thư. Trang gốc /bvda chỉ hiện QR.
   const scanned = params.get('xem') === '1'
   // Quét xong: lá thư dựng sẵn (ẩn, opacity 0) để đo ô đích; chuỗi đèn chạy xong lá thư mới hiện dần và bắt đầu viết chữ
-  const [step, setStep] = useState(scanned ? 'letter' : 'qr')
+  const [step, setStep] = useState(scanned ? 'letter' : 'intro')
   const [ready, setReady] = useState(false)
   const open = () => {
     setParams({ xem: '1' })
@@ -504,9 +547,10 @@ export default function BvdaPage() {
           <i key={m.left} style={{ left: m.left, width: m.size, height: m.size, animationDuration: m.dur, animationDelay: m.delay }} />
         ))}
       </div>
-      <header className="bvda-brand">
+      <header className="bvda-brand" hidden={step === 'intro'}>
         <span className="bvda-logo" role="img" aria-label="LAMVI" />
       </header>
+      {step === 'intro' && <Intro onNext={() => setStep('qr')} />}
       {step === 'letter' && <LampStage />}
       {step === 'qr' && (
         <>

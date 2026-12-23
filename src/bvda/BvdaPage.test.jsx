@@ -24,6 +24,10 @@ const all = () => document.querySelectorAll('.bvda-w').length
 describe('/bvda', () => {
   it('hiện QR; bấm vào QR thì đèn bay trước, thư hiện sau (không chồng nhau)', async () => {
     renderAt('/bvda')
+    // Màn đầu (D-180): lời mời ổn định chỗ ngồi; bấm vào thẻ mới sang trang QR
+    expect(await screen.findByRole('heading', { name: /take their seats/ })).toBeTruthy()
+    expect(screen.queryByAltText(/Mã QR/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
     expect(await screen.findByRole('heading', { name: 'Tâm Tình của LAMVI' })).toBeTruthy()
     expect((await screen.findByAltText(/Mã QR/)).getAttribute('src')).toMatch(/^data:image\/png/)
     fireEvent.click(screen.getByRole('button', { name: /Mở thư/ }))
