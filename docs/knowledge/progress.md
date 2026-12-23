@@ -395,3 +395,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-21 — D-178: đợt 2 tối ưu đèn bay /bvda (chờ thử lại trên Windows).
 - 2026-12-21 — D-179: video dự phòng đèn bay /bvda đã dựng, chưa nối vào trang.
 - 2026-12-23 — D-180: màn mở đầu /bvda.
+- 2026-12-23 — D-181: màn mở đầu /bvda = ảnh slide nguyên bản.
