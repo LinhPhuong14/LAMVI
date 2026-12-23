@@ -499,7 +499,7 @@ function Intro({ onNext }) {
       <div className="bvda-slide">
         <div className="bvda-slide-pill">
           <FptMark />
-          <img src="/images/brand/logotype.svg" alt="" width="181" height="50" decoding="async" />
+          <span className="bvda-silver" role="img" aria-label="LAMVI" />
         </div>
         <div className="bvda-slide-card">
           <h1 className="bvda-slide-title">We respectfully invite professors and everyone to take their seats</h1>
