@@ -401,3 +401,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-23 — D-184: ánh bạc sáng hơn; logo FPT thật; chờ file logo chính thức.
 - 2026-12-23 — D-185: logo bạc theo ảnh, nền be glow.
 - 2026-12-23 — D-186: texture bạc cho logo.
+- 2026-12-23 — D-187: căn logo LAMVI ngang FPT, tăng sáng.
