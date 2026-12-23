@@ -398,3 +398,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-23 — D-181: màn mở đầu /bvda = ảnh slide nguyên bản.
 - 2026-12-23 — D-182: slide mở đầu /bvda dựng HTML/SVG nét; chờ logo FPT chính thức.
 - 2026-12-23 — D-183: ánh bạc cho chữ LAMVI ở slide mở đầu.
+- 2026-12-23 — D-184: ánh bạc sáng hơn; logo FPT thật; chờ file logo chính thức.

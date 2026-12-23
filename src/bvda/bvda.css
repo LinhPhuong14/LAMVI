@@ -653,12 +653,13 @@
 .bvda-slide-card { position: absolute; left: 7.2%; top: 10.4%; width: 83.5%; height: 80.8%; border-radius: 3.1cqw; background: #6f5640; color: #fff; }
 .bvda-slide-pill { position: absolute; z-index: 2; left: 35.1%; top: 4.6%; width: 27.7%; height: 13.75%; display: flex; align-items: center; justify-content: space-evenly; padding: 0 1.2cqw; border: 0.25cqw solid #2f8fd8; border-radius: 2cqw; background: #fff; }
 .bvda-slide-fpt { width: 44%; height: auto; }
-.bvda-slide-pill > .bvda-silver { width: 38%; }
+.bvda-slide-pill > .bvda-silver-badge { width: 40%; padding: 1cqw 1.4cqw; border-radius: 1.3cqw; background: linear-gradient(160deg, #5a4331, #2d1f14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%); }
+.bvda-silver-badge .bvda-silver { width: 100%; }
 /* Chữ LAMVI ánh bạc: gradient kim loại cắt theo logotype vector, vệt sáng quét ngang (D-183) */
 .bvda-silver {
   display: block;
   aspect-ratio: 181 / 50;
-  background: linear-gradient(105deg, #4a5560 0%, #76828f 26%, #aeb8c3 40%, #d3dbe4 45%, #aeb8c3 50%, #76828f 62%, #4a5560 78%, #7a8693 100%);
+  background: linear-gradient(105deg, #7e8a97 0%, #aab5c1 24%, #e3e9f0 38%, #ffffff 44%, #e3e9f0 50%, #aab5c1 62%, #7e8a97 78%, #b4bec9 100%);
   background-size: 260% 100%;
   background-position: 100% 0;
   -webkit-mask: url(/images/brand/logotype.svg) center / contain no-repeat;
