@@ -634,36 +634,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .bvda-voice.is-call { animation: none; } }
 
-/* ===== Màn đầu: mời ổn định chỗ ngồi (D-180) ===== */
-.bvda-intro { grid-row: 2; width: min(1080px, 100%); align-self: stretch; height: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2svh, 18px); min-height: 0; max-height: 100%; }
-.bvda-intro-logos { display: block; margin-top: clamp(8px, 2svh, 18px); width: clamp(200px, 30vw, 330px); height: auto; border: 3px solid #2f8fd8; border-radius: 22px; background: #fff; box-shadow: 0 6px 20px -8px rgb(0 0 0 / 55%); }
-.bvda-intro-card {
-  position: relative;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  justify-content: space-between;
-  padding: clamp(18px, 5svh, 56px) clamp(16px, 4vw, 48px) clamp(14px, 3.6svh, 34px);
-  border-radius: clamp(18px, 3vw, 30px);
-  background: #6f5640;
-  color: #fff;
-  cursor: pointer;
-  text-align: center;
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 85%), 0 18px 50px -18px rgb(0 0 0 / 70%);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 3svh, 36px);
-  -webkit-tap-highlight-color: transparent;
-}
-.bvda-intro-card:focus-visible { outline: 3px solid #ffd9a0; outline-offset: 4px; }
-.bvda-intro-card .bvda-intro-title { color: #fff; font-synthesis: style weight; margin: clamp(6px, 2.6svh, 28px) 0 0; font: italic 700 clamp(1.05rem, 2.5vw + 0.5svh, 2rem) / 1.3 'Fraunces Variable', Georgia, serif; text-wrap: balance; }
-.bvda-intro-rules { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: clamp(4px, 1.4svh, 12px); text-align: left; font-size: clamp(0.85rem, 1.5vw + 0.9svh, 1.35rem); line-height: 1.35; }
-.bvda-intro-rules li { display: flex; gap: 0.6em; align-items: baseline; }
-.bvda-intro-note { margin: 0; padding-left: clamp(70px, 17vw, 190px); font: 700 clamp(0.95rem, 1.7vw + 0.8svh, 1.6rem) / 1.3 'Fraunces Variable', Georgia, serif; letter-spacing: 0.02em; }
-.bvda-intro-mascot { position: absolute; left: clamp(-24px, -2vw, -8px); bottom: clamp(-10px, -1svh, 0px); display: flex; align-items: flex-end; pointer-events: none; }
-.bvda-intro-mascot img:first-child { width: clamp(70px, 14vw, 150px); height: auto; }
-.bvda-intro-mascot img:last-child { width: auto; height: clamp(50px, 11vw, 120px); margin-left: -0.5em; }
-@media (max-width: 560px) {
-  .bvda-intro-note { padding-left: 84px; min-height: 64px; display: flex; align-items: center; text-align: left; }
-  .bvda-intro-mascot { left: 4px; bottom: 6px; }
-}
+/* ===== Màn đầu: slide mời ổn định chỗ ngồi, nguyên ảnh (D-180, D-181) ===== */
+.bvda-intro { grid-row: 2; display: grid; place-items: center; width: 100%; min-height: 0; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bvda-intro img { display: block; width: min(100%, calc((100svh - 24px) * 16 / 9)); height: auto; max-height: 100%; object-fit: contain; border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 18px 50px -18px rgb(0 0 0 / 70%); }
+.bvda-intro:focus-visible img { outline: 3px solid #ffd9a0; outline-offset: 4px; }

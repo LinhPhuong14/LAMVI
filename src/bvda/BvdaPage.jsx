@@ -471,46 +471,18 @@ function Films() {
   )
 }
 
-// Màn đầu /bvda (D-180): lời mời ổn định chỗ ngồi trước buổi bảo vệ. Bấm vào thẻ (hoặc Enter/Space) để sang trang QR.
-const INTRO_RULES = [
-  { icon: '🗣️', text: 'Please maintain silence' },
-  { icon: '🔕', text: 'Please turn off mobile phones and personal device notifications' },
-  { icon: '🚭', text: 'No smoking during the thesis defense' },
-  { icon: '📷', text: 'Photos are welcome to capture the moment' },
-]
+// Màn đầu /bvda (D-180, D-181): slide mời ổn định chỗ ngồi do nhóm thiết kế, hiện nguyên ảnh. Bấm vào ảnh (hoặc Enter/Space) để sang trang QR.
 function Intro({ onNext }) {
   return (
-    <div className="bvda-intro">
-      <img className="bvda-intro-logos" src="/images/bvda/logo-doi-tac.webp" alt="FPT University, LAMVI" width="328" height="82" decoding="async" />
-      <div
-        className="bvda-intro-card"
-        role="button"
-        tabIndex={0}
-        aria-label="Continue"
-        onClick={onNext}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            onNext()
-          }
-        }}
-      >
-        <h1 className="bvda-intro-title">We respectfully invite professors and everyone to take their seats</h1>
-        <ul className="bvda-intro-rules">
-          {INTRO_RULES.map((r) => (
-            <li key={r.text}>
-              <span aria-hidden="true">{r.icon}</span>
-              {r.text}
-            </li>
-          ))}
-        </ul>
-        <p className="bvda-intro-note">The thesis defense will begin shortly. Thank you!</p>
-        <span className="bvda-intro-mascot" aria-hidden="true">
-          <img src="/images/may/welcome.webp" alt="" width="560" height="516" decoding="async" />
-          <img src="/images/lamps/tu-linh-cutout.webp" alt="" width="120" height="286" decoding="async" />
-        </span>
-      </div>
-    </div>
+    <button type="button" className="bvda-intro" onClick={onNext} aria-label="Continue">
+      <img
+        src="/images/bvda/intro-slide.webp"
+        alt="We respectfully invite professors and everyone to take their seats. Please maintain silence. Please turn off mobile phones and personal device notifications. No smoking during the thesis defense. Photos are welcome to capture the moment. The thesis defense will begin shortly. Thank you!"
+        width="1280"
+        height="720"
+        decoding="async"
+      />
+    </button>
   )
 }
 
