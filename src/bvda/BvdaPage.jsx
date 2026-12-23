@@ -484,8 +484,9 @@ function Intro({ onNext }) {
       <div className="bvda-slide">
         <div className="bvda-slide-pill">
           <img className="bvda-slide-fpt" src="/images/bvda/logo-fpt-university.webp" alt="FPT Education, FPT University" width="720" height="280" decoding="async" />
-          <span className="bvda-silver-badge">
-            <span className="bvda-silver" role="img" aria-label="LAMVI" />
+          <span className="bvda-logo-bac" role="img" aria-label="LAMVI">
+            <span className="bvda-silver is-mark" />
+            <span className="bvda-silver is-word" />
           </span>
         </div>
         <div className="bvda-slide-card">
