@@ -396,3 +396,4 @@ Thẻ QR có 2 sticker die-cut (`public/images/bvda/sticker-trau.webp` trên-tr�
 - 2026-12-21 — D-179: video dự phòng đèn bay /bvda đã dựng, chưa nối vào trang.
 - 2026-12-23 — D-180: màn mở đầu /bvda.
 - 2026-12-23 — D-181: màn mở đầu /bvda = ảnh slide nguyên bản.
+- 2026-12-23 — D-182: slide mở đầu /bvda dựng HTML/SVG nét; chờ logo FPT chính thức.

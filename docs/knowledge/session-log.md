@@ -1033,3 +1033,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-21: D-179 — video dự phòng chuỗi đèn bay /bvda (ngang 1080p, dọc 720×1600), script scripts/record-bvda-lamps.js; chưa nối vào trang.
 - 2026-12-23: D-180 — màn mở đầu /bvda (mời ổn định chỗ ngồi), bấm thẻ sang QR; logo cắt từ ảnh slide.
 - 2026-12-23: D-181 — màn mở đầu /bvda dùng nguyên ảnh slide người dùng gửi (thay bản dựng HTML).
+- 2026-12-23: D-182 — dựng lại slide mở đầu /bvda bằng HTML/SVG (cqw), thay ảnh gắn; dấu FPT dựng gần đúng, chờ logo chính thức.

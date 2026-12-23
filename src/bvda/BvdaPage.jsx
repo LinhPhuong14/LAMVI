@@ -471,17 +471,53 @@ function Films() {
   )
 }
 
-// Màn đầu /bvda (D-180, D-181): slide mời ổn định chỗ ngồi do nhóm thiết kế, hiện nguyên ảnh. Bấm vào ảnh (hoặc Enter/Space) để sang trang QR.
+// Màn đầu /bvda (D-180, D-182): dựng lại slide mời ổn định chỗ ngồi bằng HTML/SVG (chữ và logo vector, nét ở mọi cỡ màn). Bấm vào slide (hoặc Enter/Space) để sang trang QR.
+const INTRO_RULES = [
+  { icon: '🗣️', text: 'Please maintain silence' },
+  { icon: '🔕', text: 'Please turn off mobile phones and personal device notifications' },
+  { icon: '🚭', text: 'No smoking during the thesis defense' },
+  { icon: '📷', text: 'Photos are welcome to capture the moment' },
+]
+// Dấu FPT Education dựng bằng SVG (ba hình bình hành xanh/cam/lục). Là bản dựng gần đúng: có tệp logo chính thức thì thay thành <img>.
+const FptMark = () => (
+  <svg className="bvda-slide-fpt" viewBox="0 0 200 66" role="img" aria-label="FPT Education, FPT University">
+    <polygon points="8,4 38,4 32,32 2,32" fill="#2563a8" />
+    <polygon points="42,0 72,0 66,28 36,28" fill="#f47b20" />
+    <polygon points="76,4 106,4 100,32 70,32" fill="#33a249" />
+    <g fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="800" fontStyle="italic" fontSize="24" fill="#fff" textAnchor="middle">
+      <text x="20" y="25">F</text>
+      <text x="54" y="22">P</text>
+      <text x="88" y="25">T</text>
+    </g>
+    <text x="114" y="24" fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="600" fontSize="17" fill="#0b5a8a">Education</text>
+    <text x="1" y="58" fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="900" fontSize="19" fill="#f26f21" textLength="196" lengthAdjust="spacingAndGlyphs">FPT UNIVERSITY</text>
+  </svg>
+)
 function Intro({ onNext }) {
   return (
     <button type="button" className="bvda-intro" onClick={onNext} aria-label="Continue">
-      <img
-        src="/images/bvda/intro-slide.webp"
-        alt="We respectfully invite professors and everyone to take their seats. Please maintain silence. Please turn off mobile phones and personal device notifications. No smoking during the thesis defense. Photos are welcome to capture the moment. The thesis defense will begin shortly. Thank you!"
-        width="1280"
-        height="720"
-        decoding="async"
-      />
+      <div className="bvda-slide">
+        <div className="bvda-slide-pill">
+          <FptMark />
+          <img src="/images/brand/logotype.svg" alt="" width="181" height="50" decoding="async" />
+        </div>
+        <div className="bvda-slide-card">
+          <h1 className="bvda-slide-title">We respectfully invite professors and everyone to take their seats</h1>
+          <ul className="bvda-slide-rules">
+            {INTRO_RULES.map((r) => (
+              <li key={r.text}>
+                <span aria-hidden="true">{r.icon}</span>
+                {r.text}
+              </li>
+            ))}
+          </ul>
+          <p className="bvda-slide-note">The thesis defense will begin shortly. Thank you!</p>
+          <span className="bvda-slide-mascot" aria-hidden="true">
+            <img src="/images/may/welcome.webp" alt="" width="560" height="516" decoding="async" />
+            <img src="/images/lamps/tu-linh-cutout.webp" alt="" width="120" height="286" decoding="async" />
+          </span>
+        </div>
+      </div>
     </button>
   )
 }
