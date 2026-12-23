@@ -1035,3 +1035,4 @@ Master tiếp tục lên a33fb2a trong lúc push (đã bị Git từ chối an t
 - 2026-12-23: D-181 — màn mở đầu /bvda dùng nguyên ảnh slide người dùng gửi (thay bản dựng HTML).
 - 2026-12-23: D-182 — dựng lại slide mở đầu /bvda bằng HTML/SVG (cqw), thay ảnh gắn; dấu FPT dựng gần đúng, chờ logo chính thức.
 - 2026-12-23: D-183 — chữ LAMVI ở slide mở đầu /bvda ánh bạc (mask logotype + gradient quét).
+- 2026-12-23: D-184 — bạc sáng hơn (ô nâu), logo FPT University thật (cắt từ slide) thay SVG tự dựng; tải logo chính thức bị chặn mạng.

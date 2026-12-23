@@ -478,28 +478,15 @@ const INTRO_RULES = [
   { icon: '🚭', text: 'No smoking during the thesis defense' },
   { icon: '📷', text: 'Photos are welcome to capture the moment' },
 ]
-// Dấu FPT Education dựng bằng SVG (ba hình bình hành xanh/cam/lục). Là bản dựng gần đúng: có tệp logo chính thức thì thay thành <img>.
-const FptMark = () => (
-  <svg className="bvda-slide-fpt" viewBox="0 0 200 66" role="img" aria-label="FPT Education, FPT University">
-    <polygon points="8,4 38,4 32,32 2,32" fill="#2563a8" />
-    <polygon points="42,0 72,0 66,28 36,28" fill="#f47b20" />
-    <polygon points="76,4 106,4 100,32 70,32" fill="#33a249" />
-    <g fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="800" fontStyle="italic" fontSize="24" fill="#fff" textAnchor="middle">
-      <text x="20" y="25">F</text>
-      <text x="54" y="22">P</text>
-      <text x="88" y="25">T</text>
-    </g>
-    <text x="114" y="24" fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="600" fontSize="17" fill="#0b5a8a">Education</text>
-    <text x="1" y="58" fontFamily="Be Vietnam Pro, Arial, sans-serif" fontWeight="900" fontSize="19" fill="#f26f21" textLength="196" lengthAdjust="spacingAndGlyphs">FPT UNIVERSITY</text>
-  </svg>
-)
 function Intro({ onNext }) {
   return (
     <button type="button" className="bvda-intro" onClick={onNext} aria-label="Continue">
       <div className="bvda-slide">
         <div className="bvda-slide-pill">
-          <FptMark />
-          <span className="bvda-silver" role="img" aria-label="LAMVI" />
+          <img className="bvda-slide-fpt" src="/images/bvda/logo-fpt-university.webp" alt="FPT Education, FPT University" width="720" height="280" decoding="async" />
+          <span className="bvda-silver-badge">
+            <span className="bvda-silver" role="img" aria-label="LAMVI" />
+          </span>
         </div>
         <div className="bvda-slide-card">
           <h1 className="bvda-slide-title">We respectfully invite professors and everyone to take their seats</h1>
